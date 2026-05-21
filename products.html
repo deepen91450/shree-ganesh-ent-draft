@@ -1,0 +1,1101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSRF -->
+    <meta name="_csrf" content="sPARDkwpV793d39D9nwW19AmMfGevwToRvCtFxkSz74LfP6ug5J1PnlNZY5aQkonkFEitudFHMisjWbFfsKadCoqrYs4GMyb"/>
+    <meta name="_csrf_header" content="X-CSRF-TOKEN"/>
+
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/layout.css">
+
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/products.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/categories-list.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <!-- TOP ROW -->
+    <div class="header-top">
+
+        <!-- Logo -->
+        <div class="header-logo">
+            <a href="/">
+                <img src="/uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='/uploads/logo/1766165916083_logo.png'"
+                     alt="Shree Ganesh Enterprises Logo">
+            </a>
+            <span>Shree Ganesh Enterprises</span>
+        </div>
+
+        <!-- Desktop Search -->
+        <div class="header-search desktop-only">
+            <form action="/search" method="get" class="search-box">
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="header-icons desktop-only">
+
+            
+
+
+            
+            
+
+            <!-- Logout -->
+            
+
+            <!-- Guest -->
+            <span>
+                <div class="auth-buttons">
+                    <a href="/login" class="btn-login">Login</a>
+                    <a href="/signup" class="btn-signup">Sign Up</a>
+                </div>
+            </span>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn mobile-only" onclick="toggleMenu()">☰</div>
+
+        <!-- Mobile Cart -->
+        <div class="header-icons-mobile mobile-only">
+            
+        </div>
+
+
+    </div>
+
+    <!-- NAVBAR INCLUDED HERE -->
+    <nav class="header-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/products" class="nav-link">Products</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link ">Contact</a>
+    </nav>
+
+    <!-- MOBILE SEARCH -->
+    <div class="mobile-search mobile-only">
+        <form action="/search" method="get" class="search-box">
+            <input type="text" name="q" placeholder="Search products..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- MOBILE SLIDE NAV -->
+    <div class="mobile-only">
+        <div class="mobile-nav-panel" id="mobileNav">
+
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+
+            <hr>
+
+            
+
+            
+            
+
+            
+
+            <!-- Guest -->
+            <span>
+                <a href="/login">Login</a>
+                <a href="/signup">Sign Up</a>
+            </span>
+
+        </div>
+    </div>
+
+</header>
+
+<!-- TOAST -->
+<div id="toast">Added to Cart!</div>
+
+<main class="product-page">
+
+    <!-- CATEGORY GRID -->
+    <section class="category-section">
+
+        <h2 class="category-title">Product Categories</h2>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="cat-img-box">
+                    <img src="/uploads/categories/1764015858579-industrial-glassware.jpg"
+                         onerror="this.onerror=null;this.src='/uploads/categories/industrial-glassware.svg'"
+                         alt="Industrial Glasswares">
+                </div>
+                <h3>Industrial Glasswares</h3>
+                <a class="btn btn-primary" href="/categories/1">View Products →</a>
+            </div>
+            <div class="category-card">
+                <div class="cat-img-box">
+                    <img src="/uploads/categories/1764016189349-Laboratory-Glassware.png"
+                         onerror="this.onerror=null;this.src='/uploads/categories/laboratory-glassware.svg'"
+                         alt="Laboratory Glassware">
+                </div>
+                <h3>Laboratory Glassware</h3>
+                <a class="btn btn-primary" href="/categories/2">View Products →</a>
+            </div>
+            <div class="category-card">
+                <div class="cat-img-box">
+                    <img src="/uploads/categories/1764016346194-mechanical-seals.jpg"
+                         onerror="this.onerror=null;this.src='/uploads/categories/mechanical-seals.svg'"
+                         alt="Mechanical Seals">
+                </div>
+                <h3>Mechanical Seals</h3>
+                <a class="btn btn-primary" href="/categories/3">View Products →</a>
+            </div>
+            <div class="category-card">
+                <div class="cat-img-box">
+                    <img src="/uploads/categories/1764017825547-1000175126.jpg"
+                         onerror="this.onerror=null;this.src='/uploads/categories/ptfe-lined.svg'"
+                         alt="Pure PTFE &amp; Lined Products">
+                </div>
+                <h3>Pure PTFE &amp; Lined Products</h3>
+                <a class="btn btn-primary" href="/categories/8">View Products →</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section class="product-section">
+
+        <h2>Our Products</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card" data-url="/product/45">
+
+                <img src="/uploads/pipeline-components.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Borosilicate Glass Pipe Sections</h3>
+
+                <p>High-quality borosilicate glass pipe sections designed for transparent and co...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>789.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="900">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="45">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/45">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/47">
+
+                <img src="/uploads/couplings.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass Spacers</h3>
+
+                <p>Precision-made glass spacers used to adjust pipeline length between standard ...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>599.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="47">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/47">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/48">
+
+                <img src="/uploads/Shell-and-Tube-Heat-Exchanger-400x306.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass Concentric Reducers</h3>
+
+                <p>Borosilicate glass concentric reducers for smooth diameter transition in glas...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>599.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="48">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/48">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/49">
+
+                <img src="/uploads/valve233.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass 10° Bends</h3>
+
+                <p>Borosilicate glass 10-degree bends for slight directional changes in pipeline...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>577.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="49">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/49">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/50">
+
+                <img src="/uploads/sight-glass1.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Sight Glass</h3>
+
+                <p>Sight glass is a device used between any kind of non transparent pipelines to...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>8999.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="50">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/50">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/51">
+
+                <img src="/uploads/1767460972755_couplings.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass 90° Bends</h3>
+
+                <p>Glass bends are used for directional changes in glass pipeline systems. Avail...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>7899.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="51">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/51">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/52">
+
+                <img src="/uploads/column-components-400x386.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3> Glass  45° BENDS</h3>
+
+                <p>Glass bends are used for directional changes in glass pipeline systems. Avail...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>499.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="52">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/52">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/53">
+
+                <img src="/uploads/1L-Jacketed-Beaker.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass U BENDS</h3>
+
+                <p>Borosilicate glass U bends for looped pipeline connections and flow redirection.</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>877.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="53">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/53">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/54">
+
+                <img src="/uploads/couplings.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass Y-Pieces</h3>
+
+                <p>Borosilicate glass Y-pieces for angled branch pipeline connections.</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>899.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="100">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="54">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/54">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/55">
+
+                <img src="/uploads/glass valves1.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Glass Valves</h3>
+
+                <p>A wide variety of valves are described in this section. All the valves are ma...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>5899.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="55">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/55">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/56">
+
+                <img src="/uploads/stirrer.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+
+                <h3>Stirrer</h3>
+
+                <p>A VARIETY OF STIRRER &amp; STIRRER DRIVES ARE AVAILABLE TO USE GLASS VESSELS AS A...</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>5449.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="56">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/56">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/57">
+
+                <img src="/uploads/Rubber Bellow Seal – Type MSI-201RB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3> Rubber Bellow Seal – Type MSI-201RB</h3>
+
+                <p> Rubber Bellow Seal – Type MSI-201RB</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>588.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="57">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/57">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/58">
+
+                <img src="/uploads/Rubber Bellow Seal – Type MSI-202RB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3> Rubber Bellow Seal – Type MSI-202RB</h3>
+
+                <p> Rubber Bellow Seal – Type MSI-202RB</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>588.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="58">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/58">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/59">
+
+                <img src="/uploads/1767866229396_Rubber Bellow Seal – Type MSI-203RB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3>Rubber Bellow Seal – Type MSI-203RB </h3>
+
+                <p>Rubber Bellow Seal – Type MSI-203RB </p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>899.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="59">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/59">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/60">
+
+                <img src="/uploads/1767678753846_Teflon Bellow Seal – Type MSI-301TB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3>Teflon Bellow Seal – Type MSI-301TB</h3>
+
+                <p>Teflon Bellow Seal – Type MSI-301TB</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>488.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="60">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/60">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/62">
+
+                <img src="/uploads/1767866259931_Teflon Bellow Seal – Type MSI-302TB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3> Teflon Bellow Seal – Type MSI-302TB</h3>
+
+                <p> Teflon Bellow Seal – Type MSI-302TB</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>588.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="62">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/62">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/63">
+
+                <img src="/uploads/Multi Spring Seal – Type MSI-101U  MSI-101W.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3> Multi Spring Seal – Type MSI-101U / MSI-101W</h3>
+
+                <p> Multi Spring Seal – Type MSI-101U / MSI-101W</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>588.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="63">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/63">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/64">
+
+                <img src="/uploads/Multi Spring Seal – Type MSI-102B .png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3>Multi Spring Seal – Type MSI-102B </h3>
+
+                <p>Multi Spring Seal – Type MSI-102B </p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>2455.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="64">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/64">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/65">
+
+                <img src="/uploads/Multi Spring Seal – Type MSI-103BO  MSI-103BW.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3> Multi Spring Seal – Type MSI-103BO / MSI-103BW</h3>
+
+                <p> Multi Spring Seal – Type MSI-103BO / MSI-103BW</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>2444.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="65">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/65">
+                    View Details →
+                </a>
+
+            </div>
+
+            <div class="product-card" data-url="/product/66">
+
+                <img src="/uploads/Multi Spring Seal – Type MSI-104B  MSI-105U  MSI-105B.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+
+                <h3>Multi Spring Seal – Type MSI-104B / MSI-105U / MSI-105B</h3>
+
+                <p>Multi Spring Seal – Type MSI-104B / MSI-105U / MSI-105B</p>
+
+                <div>
+
+                    <p class="price">
+                        ₹ <span>455.0</span>
+                    </p>
+
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn minus">-</button>
+                        <input type="number"
+                               class="qty-input"
+                               value="1"
+                               min="1" max="200">
+                        <button type="button" class="qty-btn plus">+</button>
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn" data-product-id="66">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                
+
+                <a class="view-details-btn"
+                   href="/product/66">
+                    View Details →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+
+            
+
+            <span>
+                Page <span>1</span>
+                of <span>2</span>
+            </span>
+
+            <a href="/products?page=1&amp;size=20">
+                Next →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <!-- TOP SECTION -->
+    <div class="footer-content">
+
+        <!-- Company Info -->
+        <div class="footer-section about">
+
+            <h2 class="footer-title">Shree Ganesh Enterprises</h2>
+            <p class="footer-founder-line">Established by Hiral Mandve</p>
+            <p class="footer-desc">Providing high-quality products with excellence and commitment.</p>
+
+
+            <div class="footer-contact">
+
+                <p>
+                    <strong>Address:</strong>
+                    <span> Parnali, Boisar–Tarapur Road, Maharashtra – 401504</span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel: +91 9370806874, +91 9145070635"> +91 9370806874, +91 9145070635</a>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:shreeganeshenterprises1102@gmail.com">shreeganeshenterprises1102@gmail.com</a>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Quick Links (STATIC – GOOD PRACTICE) -->
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/categories">Categories</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/contact">Enquiry</a></li>
+            </ul>
+        </div>
+
+        <!-- Social Links -->
+        <div class="footer-section social">
+            <h3>Connect</h3>
+
+            <!-- WhatsApp -->
+            <a href="https://web.whatsapp.com/"
+               class="social-icon whatsapp"
+               target="_blank">
+                <img src="/images/icons/whatsapp.svg" alt="WhatsApp">
+                WhatsApp
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/"
+               class="social-icon instagram"
+               target="_blank">
+                <img src="/images/icons/instagram.svg" alt="Instagram">
+                Instagram
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/"
+               class="social-icon facebook"
+               target="_blank">
+                <img src="/images/icons/facebook.svg" alt="Facebook">
+                Facebook
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/home"
+               class="social-icon linkedin"
+               target="_blank">
+                <img src="/images/icons/linkedin.svg" alt="LinkedIn">
+                LinkedIn
+            </a>
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT SECTION -->
+    <div class="footer-bottom">
+        <p>© 2025 Shree Ganesh Enterprises. All Rights Reserved.</p>
+
+
+        <p class="developer">
+            Developed by <strong>Deepen Mandve</strong>
+        </p>
+    </div>
+
+</footer>
+
+<!-- ONLY GLOBAL SCRIPT -->
+<script src="/js/animations.js"></script>
+<script src="/js/script.js"></script>
+
+<script>
+    function openProductCard(event, card) {
+        if (
+            event.target.closest("button") ||
+            event.target.closest("a") ||
+            event.target.closest("input")
+        ) return;
+
+        window.location.href = card.dataset.url;
+    }
+</script>
+
+</body>
+</html>

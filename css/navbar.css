@@ -1,0 +1,88 @@
+/* ===============================
+   NAVBAR — POLISHED BAR
+================================ */
+
+.header-nav {
+    width: 100%;
+    background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 0 20px;
+}
+
+/* LINKS */
+.header-nav .nav-link {
+    position: relative;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--gray-700);
+    text-decoration: none;
+    padding: 16px 14px;
+    transition: color 0.25s ease;
+    letter-spacing: 0.1px;
+}
+
+/* HOVER BAR */
+.header-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    width: auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 4px 4px 0 0;
+    transform: scaleX(0);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-nav .nav-link:hover {
+    color: var(--primary);
+}
+
+.header-nav .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* ACTIVE STATE */
+.header-nav .nav-link.active {
+    color: var(--primary);
+}
+.header-nav .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* CONTACT BUTTON */
+.header-nav .nav-cta {
+    padding: 8px 22px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff !important;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    margin-left: 8px;
+    transition: var(--transition);
+}
+
+.header-nav .nav-cta::after {
+    display: none;
+}
+
+.header-nav .nav-cta:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    transform: translateY(-2px);
+    color: #fff !important;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .header-nav {
+        display: none !important;
+    }
+}

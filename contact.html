@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Shree Ganesh Enterprises</title>
+
+    <!-- Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/layout.css">
+
+    <!-- Layout CSS -->
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="/css/contact.css">
+    <link rel="stylesheet" href="/css/enquiry.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+
+    <!-- TOP ROW -->
+    <div class="header-top">
+
+        <!-- Logo -->
+        <div class="header-logo">
+            <a href="/">
+                <img src="/uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='/uploads/logo/1766165916083_logo.png'"
+                     alt="Shree Ganesh Enterprises Logo">
+            </a>
+            <span>Shree Ganesh Enterprises</span>
+        </div>
+
+        <!-- Desktop Search -->
+        <div class="header-search desktop-only">
+            <form action="/search" method="get" class="search-box">
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="header-icons desktop-only">
+
+            
+
+
+            
+            
+
+            <!-- Logout -->
+            
+
+            <!-- Guest -->
+            <span>
+                <div class="auth-buttons">
+                    <a href="/login" class="btn-login">Login</a>
+                    <a href="/signup" class="btn-signup">Sign Up</a>
+                </div>
+            </span>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn mobile-only" onclick="toggleMenu()">☰</div>
+
+        <!-- Mobile Cart -->
+        <div class="header-icons-mobile mobile-only">
+            
+        </div>
+
+
+    </div>
+
+    <!-- NAVBAR INCLUDED HERE -->
+    <nav class="header-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/products" class="nav-link">Products</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link ">Contact</a>
+    </nav>
+
+    <!-- MOBILE SEARCH -->
+    <div class="mobile-search mobile-only">
+        <form action="/search" method="get" class="search-box">
+            <input type="text" name="q" placeholder="Search products..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- MOBILE SLIDE NAV -->
+    <div class="mobile-only">
+        <div class="mobile-nav-panel" id="mobileNav">
+
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+
+            <hr>
+
+            
+
+            
+            
+
+            
+
+            <!-- Guest -->
+            <span>
+                <a href="/login">Login</a>
+                <a href="/signup">Sign Up</a>
+            </span>
+
+        </div>
+    </div>
+
+</header>
+
+<main>
+
+    <!-- Page Header -->
+    <section class="contact-header">
+        <h2>Contact Us</h2>
+        <p>We’re here to assist you with any enquiries.</p>
+    </section>
+
+    <!-- Main Section -->
+    <section class="contact-section">
+
+        <!-- Enquiry Form -->
+        <div class="contact-form-wrapper">
+            <h3>Get in Touch</h3>
+            
+            <div class="enquiry-wrapper">
+
+    <!-- Success Message -->
+    
+
+    <form action="/submit-enquiry" method="post" class="enquiry-form"><input type="hidden" name="_csrf" value="gilvnFyUnhtafWZl83UdIOfbivkKt-nIoeK5duaihdhntKDZ4BEJ_zmgril3TwJcwVgpEdTsp5s6j93lwoaPRN6TsLpW1cXv"/>
+
+        <!-- ✅ CSRF TOKEN -->
+        <input type="hidden"
+               name="_csrf"
+               value="gilvnFyUnhtafWZl83UdIOfbivkKt-nIoeK5duaihdhntKDZ4BEJ_zmgril3TwJcwVgpEdTsp5s6j93lwoaPRN6TsLpW1cXv" />
+
+        <!-- Name -->
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <!-- Email -->
+        <input type="email" name="email" placeholder="Email" required>
+
+        <!-- Phone -->
+        <input type="text" name="phone" placeholder="Phone Number"
+               pattern="[6-9][0-9]{9}"
+               title="Enter a valid 10-digit Indian mobile number"
+               required>
+
+        <!-- Company -->
+        <input type="text" name="company" placeholder="Company Name" required>
+
+        <!-- Message -->
+        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+
+        <!-- ✅ TURNSTILE CAPTCHA -->
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAADFVpmOXjiDe2vcT" data-size="flexible">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit">Send Enquiry</button>
+
+    </form>
+
+</div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info">
+
+            <!-- Email -->
+            <div class="contact-card">
+                <h4>Email</h4>
+                <p>
+                    <a href="mailto:shreeganeshenterprises1102@gmail.com">shreeganeshenterprises1102@gmail.com</a>
+                </p>
+            </div>
+
+            <!-- Phone Numbers -->
+            <div class="contact-card">
+                <h4>Phone</h4>
+
+                <p>
+                    <a href="tel: +91 9370806874"> +91 9370806874</a>
+                </p>
+
+                <p>
+                    <a href="tel:+91 9145070635">+91 9145070635</a>
+                </p>
+            </div>
+
+            <!-- Address -->
+            <div class="contact-card">
+                <h4>Address</h4>
+                <p>Parnali, Boisar–Tarapur Road, Maharashtra – 401504</p>
+            </div>
+
+            <!-- WhatsApp & Social -->
+            <div class="contact-card">
+
+                <!-- WhatsApp -->
+                <div>
+                    <h4>WhatsApp</h4>
+                    <p>
+                        <a href="https://wa.me/https://www.whatsapp.com/"
+                           class="whatsapp-btn"
+                           target="_blank">
+                            Chat on WhatsApp
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Social Links -->
+                <div>
+                    <h4>Follow Us</h4>
+
+                    <p>
+                        <a href="https://www.instagram.com/" target="_blank">
+                            Instagram
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.facebook.com/" target="_blank">
+                            Facebook
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://in.linkedin.com/" target="_blank">
+                            LinkedIn
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+
+    <!-- TOP SECTION -->
+    <div class="footer-content">
+
+        <!-- Company Info -->
+        <div class="footer-section about">
+
+            <h2 class="footer-title">Shree Ganesh Enterprises</h2>
+            <p class="footer-founder-line">Established by Hiral Mandve</p>
+            <p class="footer-desc">Providing high-quality products with excellence and commitment.</p>
+
+
+            <div class="footer-contact">
+
+                <p>
+                    <strong>Address:</strong>
+                    <span> Parnali, Boisar–Tarapur Road, Maharashtra – 401504</span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel: +91 9370806874, +91 9145070635"> +91 9370806874, +91 9145070635</a>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:shreeganeshenterprises1102@gmail.com">shreeganeshenterprises1102@gmail.com</a>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Quick Links (STATIC – GOOD PRACTICE) -->
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/categories">Categories</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/contact">Enquiry</a></li>
+            </ul>
+        </div>
+
+        <!-- Social Links -->
+        <div class="footer-section social">
+            <h3>Connect</h3>
+
+            <!-- WhatsApp -->
+            <a href="https://web.whatsapp.com/"
+               class="social-icon whatsapp"
+               target="_blank">
+                <img src="/images/icons/whatsapp.svg" alt="WhatsApp">
+                WhatsApp
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/"
+               class="social-icon instagram"
+               target="_blank">
+                <img src="/images/icons/instagram.svg" alt="Instagram">
+                Instagram
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/"
+               class="social-icon facebook"
+               target="_blank">
+                <img src="/images/icons/facebook.svg" alt="Facebook">
+                Facebook
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/home"
+               class="social-icon linkedin"
+               target="_blank">
+                <img src="/images/icons/linkedin.svg" alt="LinkedIn">
+                LinkedIn
+            </a>
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT SECTION -->
+    <div class="footer-bottom">
+        <p>© 2025 Shree Ganesh Enterprises. All Rights Reserved.</p>
+
+
+        <p class="developer">
+            Developed by <strong>Deepen Mandve</strong>
+        </p>
+    </div>
+
+</footer>
+
+<script src="/js/animations.js"></script>
+<script src="/js/script.js"></script>
+
+<!-- ✅ Turnstile Script -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+</body>
+</html>

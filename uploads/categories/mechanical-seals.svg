@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#374151"/><stop offset="100%" stop-color="#1f2937"/></linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg)"/>
+
+  <!-- Shaft -->
+  <rect x="185" y="10" width="30" height="260" rx="5" fill="url(#b)" opacity="0.7"/>
+  <!-- Shaft highlight -->
+  <rect x="190" y="10" width="6" height="260" rx="3" fill="rgba(255,255,255,0.2)"/>
+
+  <!-- Outer seal ring -->
+  <circle cx="200" cy="140" r="72" fill="rgba(245,158,11,0.08)" stroke="url(#a)" stroke-width="4"/>
+  <!-- Inner seal ring -->
+  <circle cx="200" cy="140" r="52" fill="rgba(245,158,11,0.15)" stroke="url(#a)" stroke-width="3"/>
+  <!-- Seal face -->
+  <circle cx="200" cy="140" r="34" fill="rgba(55,65,81,0.12)" stroke="url(#b)" stroke-width="3"/>
+
+  <!-- Springs (6 small rectangles around ring) -->
+  <g stroke="url(#a)" stroke-width="2.5" fill="none">
+    <rect x="197" y="75" width="6" height="14" rx="2" fill="url(#a)" opacity="0.7"/>
+    <rect x="197" y="191" width="6" height="14" rx="2" fill="url(#a)" opacity="0.7"/>
+    <rect x="136" y="104" width="14" height="6" rx="2" fill="url(#a)" opacity="0.7" transform="rotate(-30 143 107)"/>
+    <rect x="250" y="104" width="14" height="6" rx="2" fill="url(#a)" opacity="0.7" transform="rotate(30 257 107)"/>
+    <rect x="136" y="168" width="14" height="6" rx="2" fill="url(#a)" opacity="0.7" transform="rotate(30 143 171)"/>
+    <rect x="250" y="168" width="14" height="6" rx="2" fill="url(#a)" opacity="0.7" transform="rotate(-30 257 171)"/>
+  </g>
+
+  <!-- Gear teeth on outer ring -->
+  <g fill="url(#a)" opacity="0.5">
+    <rect x="197" y="62" width="6" height="10" rx="2"/>
+    <rect x="197" y="208" width="6" height="10" rx="2"/>
+    <rect x="121" y="137" width="10" height="6" rx="2"/>
+    <rect x="269" y="137" width="10" height="6" rx="2"/>
+  </g>
+
+  <!-- Label -->
+  <rect x="80" y="210" width="240" height="50" rx="10" fill="url(#a)" opacity="0.12"/>
+  <text x="200" y="232" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">Mechanical Seals</text>
+  <text x="200" y="250" font-family="Arial,sans-serif" font-size="10" fill="#d97706" text-anchor="middle">Rubber Bellow, Teflon &amp; Multi Spring</text>
+</svg>

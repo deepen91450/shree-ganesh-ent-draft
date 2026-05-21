@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f3f4f6"/><stop offset="100%" stop-color="#e5e7eb"/></linearGradient>
+    <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="16" fill="url(#bg)"/>
+
+  <!-- Box outline -->
+  <rect x="80" y="80" width="140" height="120" rx="10" fill="rgba(37,99,235,0.06)" stroke="url(#b)" stroke-width="2.5"/>
+  <!-- Box lid -->
+  <rect x="70" y="65" width="160" height="25" rx="6" fill="rgba(37,99,235,0.1)" stroke="url(#b)" stroke-width="2.5"/>
+  <!-- Box ribbon -->
+  <line x1="150" y1="65" x2="150" y2="200" stroke="url(#b)" stroke-width="2" opacity="0.4"/>
+  <line x1="80" y1="105" x2="220" y2="105" stroke="url(#b)" stroke-width="2" opacity="0.4"/>
+  <!-- Bow on top -->
+  <path d="M130 65 Q135 50 150 58 Q165 50 170 65" fill="none" stroke="url(#b)" stroke-width="2.5" opacity="0.6"/>
+
+  <!-- Label -->
+  <text x="150" y="170" font-family="Arial,sans-serif" font-size="26" text-anchor="middle" fill="url(#b)" opacity="0.3">SGE</text>
+
+  <!-- Bottom label -->
+  <rect x="30" y="230" width="240" height="50" rx="10" fill="white" opacity="0.6"/>
+  <text x="150" y="251" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">Product Image</text>
+  <text x="150" y="268" font-family="Arial,sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">Shree Ganesh Enterprises</text>
+</svg>

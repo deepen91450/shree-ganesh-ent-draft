@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Headset arc -->
+  <path d="M20 40 C20 27 29 18 40 18 C51 18 60 27 60 40" fill="none" stroke="url(#g3)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left ear cup -->
+  <rect x="15" y="38" width="10" height="16" rx="5" fill="url(#g3)" opacity="0.8"/>
+  <!-- Right ear cup -->
+  <rect x="55" y="38" width="10" height="16" rx="5" fill="url(#g3)" opacity="0.8"/>
+  <!-- Mic arm -->
+  <path d="M55 54 C55 60 50 64 44 64 L40 64" fill="none" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="40" cy="64" r="3" fill="url(#g3)"/>
+</svg>

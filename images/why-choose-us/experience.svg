@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Award ribbon -->
+  <circle cx="40" cy="34" r="20" fill="url(#g2)" opacity="0.15"/>
+  <circle cx="40" cy="34" r="20" fill="none" stroke="url(#g2)" stroke-width="2.5"/>
+  <!-- Star in center -->
+  <polygon points="40,23 43,31 52,31 45,37 48,46 40,41 32,46 35,37 28,31 37,31" fill="url(#g2)" opacity="0.8"/>
+  <!-- Ribbon tails -->
+  <path d="M31 52 L28 66 L40 60 L52 66 L49 52" fill="url(#g2)" opacity="0.5"/>
+</svg>

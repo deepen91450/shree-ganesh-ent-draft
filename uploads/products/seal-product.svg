@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fce7f3"/></linearGradient>
+    <linearGradient id="a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="dk" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#374151"/><stop offset="100%" stop-color="#1f2937"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="16" fill="url(#bg)"/>
+
+  <!-- Shaft -->
+  <rect x="140" y="20" width="20" height="260" rx="5" fill="url(#dk)" opacity="0.75"/>
+  <rect x="144" y="20" width="5" height="260" rx="2" fill="rgba(255,255,255,0.2)"/>
+
+  <!-- Outer seal -->
+  <circle cx="150" cy="150" r="65" fill="rgba(245,158,11,0.08)" stroke="url(#a)" stroke-width="3.5"/>
+  <!-- Mid ring -->
+  <circle cx="150" cy="150" r="46" fill="rgba(245,158,11,0.14)" stroke="url(#a)" stroke-width="2.5"/>
+  <!-- Inner face -->
+  <circle cx="150" cy="150" r="28" fill="rgba(55,65,81,0.1)" stroke="url(#dk)" stroke-width="2.5"/>
+
+  <!-- Spring bumps -->
+  <g fill="url(#a)" opacity="0.75">
+    <ellipse cx="150" cy="81" rx="5" ry="8"/>
+    <ellipse cx="150" cy="219" rx="5" ry="8"/>
+    <ellipse cx="85" cy="115" rx="8" ry="5" transform="rotate(-30 85 115)"/>
+    <ellipse cx="215" cy="115" rx="8" ry="5" transform="rotate(30 215 115)"/>
+    <ellipse cx="85" cy="185" rx="8" ry="5" transform="rotate(30 85 185)"/>
+    <ellipse cx="215" cy="185" rx="8" ry="5" transform="rotate(-30 215 185)"/>
+  </g>
+
+  <!-- Label -->
+  <rect x="30" y="230" width="240" height="50" rx="10" fill="white" opacity="0.6"/>
+  <text x="150" y="251" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">Mechanical Seal</text>
+  <text x="150" y="268" font-family="Arial,sans-serif" font-size="10" fill="#d97706" text-anchor="middle">Precision Engineered Component</text>
+</svg>

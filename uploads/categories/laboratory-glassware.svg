@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fcd34d"/></linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg)"/>
+
+  <!-- Erlenmeyer Flask -->
+  <path d="M130 40 L130 100 L70 180 L190 180 Z" fill="rgba(16,185,129,0.12)" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="118" y="25" width="24" height="20" rx="4" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <!-- Liquid in flask -->
+  <path d="M85 165 L90 145 L170 145 L175 165 Z" fill="url(#g)" opacity="0.35"/>
+  <!-- Reflection -->
+  <line x1="82" y1="80" x2="78" y2="160" stroke="rgba(255,255,255,0.6)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Stopper -->
+  <rect x="115" y="18" width="30" height="10" rx="3" fill="url(#a)"/>
+  <!-- Bubbles -->
+  <circle cx="110" cy="148" r="4" fill="url(#g)" opacity="0.5"/>
+  <circle cx="145" cy="138" r="3" fill="url(#g)" opacity="0.4"/>
+
+  <!-- Beaker -->
+  <path d="M230 50 L230 170 L310 170 L310 50 Z" fill="rgba(37,99,235,0.08)" stroke="url(#b)" stroke-width="3"/>
+  <rect x="225" y="42" width="90" height="12" rx="3" fill="none" stroke="url(#b)" stroke-width="3"/>
+  <!-- Liquid -->
+  <path d="M231 130 L231 169 L309 169 L309 130 Z" fill="url(#b)" opacity="0.2"/>
+  <!-- Graduation marks -->
+  <line x1="312" y1="80" x2="320" y2="80" stroke="url(#b)" stroke-width="2"/>
+  <line x1="312" y1="100" x2="322" y2="100" stroke="url(#b)" stroke-width="2"/>
+  <line x1="312" y1="120" x2="320" y2="120" stroke="url(#b)" stroke-width="2"/>
+  <line x1="312" y1="140" x2="322" y2="140" stroke="url(#b)" stroke-width="2"/>
+  <!-- Beaker handle area -->
+  <path d="M310 90 Q330 110 310 130" fill="none" stroke="url(#b)" stroke-width="3"/>
+  <!-- Reflection -->
+  <line x1="238" y1="55" x2="238" y2="165" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Label -->
+  <rect x="80" y="200" width="240" height="50" rx="10" fill="url(#g)" opacity="0.12"/>
+  <text x="200" y="222" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#065f46" text-anchor="middle">Laboratory Glassware</text>
+  <text x="200" y="240" font-family="Arial,sans-serif" font-size="10" fill="#10b981" text-anchor="middle">Flasks, Beakers &amp; Lab Equipment</text>
+</svg>
