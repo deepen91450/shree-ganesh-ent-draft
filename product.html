@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Shree Ganesh Enterprises</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <style>
+        .product-detail-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 28px 64px;
+        }
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+        .product-detail-img-wrap {
+            background: var(--gray-50);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 340px;
+            position: sticky;
+            top: 90px;
+        }
+        .product-detail-img-wrap img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+        }
+        .product-detail-info { display: flex; flex-direction: column; gap: 18px; }
+        .product-detail-category {
+            display: inline-block;
+            background: var(--primary-glow);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .product-detail-name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.3;
+            margin: 0;
+        }
+        .product-detail-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .product-detail-price span { font-size: 1rem; color: var(--gray-500); font-weight: 500; margin-left: 4px; }
+        .product-detail-desc {
+            color: var(--gray-600, #4b5563);
+            font-size: 15px;
+            line-height: 1.7;
+            border-top: 1px solid var(--gray-100);
+            padding-top: 18px;
+        }
+        .product-detail-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid var(--gray-100);
+            padding-top: 18px;
+        }
+        .product-detail-actions .qty-box { justify-content: flex-start; margin: 0; }
+        .product-detail-actions .add-to-cart-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 15px;
+            margin: 0;
+        }
+        .product-detail-enquire {
+            display: block;
+            text-align: center;
+            padding: 13px;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14.5px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .product-detail-enquire:hover { background: var(--primary); color: #fff; }
+        .product-not-found {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--gray-500);
+        }
+        .product-not-found h2 { font-size: 1.4rem; margin-bottom: 12px; color: var(--gray-700); }
+        .related-section {
+            max-width: 1200px;
+            margin: 0 auto 64px;
+            padding: 0 28px;
+        }
+        .related-section h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--gray-900);
+        }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .product-detail-grid { grid-template-columns: 1fr; gap: 28px; }
+            .product-detail-img-wrap { position: static; min-height: 240px; }
+            .product-detail-page { padding: 28px 16px 48px; }
+            .product-detail-name { font-size: 1.35rem; }
+            .related-section { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-top">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
+                     alt="Shree Ganesh Enterprises Logo">
+            </a>
+            <span>Shree Ganesh Enterprises</span>
+        </div>
+        <div class="header-search desktop-only">
+            <form action="products.html" method="get" class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            </form>
+        </div>
+        <div class="header-icons desktop-only">
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count" id="cart-count">0</span>
+            </a>
+            <div class="auth-buttons">
+                <div id="authGuest">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+                <div id="authUser" class="auth-user-menu" style="display:none">
+                    <span class="user-greeting" id="authUsername"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-menu-btn mobile-only" onclick="toggleMenu()">☰</div>
+        <div class="header-icons-mobile mobile-only">
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count floating" id="cart-count-mobile">0</span>
+            </a>
+        </div>
+    </div>
+    <nav class="header-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="mobile-search mobile-only">
+        <form action="products.html" method="get" class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" name="q" placeholder="Search products..." required>
+            <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        </form>
+    </div>
+    <div class="mobile-only">
+        <div class="mobile-nav-panel" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <hr>
+            <span id="mobileAuthGuest">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </span>
+            <span id="mobileAuthUser" style="display:none">
+                <span class="mobile-username" id="mobileAuthUsername"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </span>
+        </div>
+    </div>
+</header>
+
+<!-- TOAST -->
+<div id="toast">Added to Cart!</div>
+
+<div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span class="bc-sep">›</span>
+        <a href="products.html">Products</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current" id="bcProductName">Product Details</span>
+    </div>
+</div>
+
+<main id="productDetailMain">
+    <!-- Rendered by JS -->
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section about">
+            <h2 class="footer-title">Shree Ganesh Enterprises</h2>
+            <p class="footer-founder-line">Established by Hiral Mandve</p>
+            <p class="footer-desc">Providing high-quality products with excellence and commitment.</p>
+            <div class="footer-contact">
+                <p><strong>Address:</strong> <span>Parnali, Boisar–Tarapur Road, Maharashtra – 401504</span></p>
+                <p><strong>Phone:</strong> <a href="tel:+919370806874">+91 9370806874, +91 9145070635</a></p>
+                <p><strong>Email:</strong> <a href="mailto:shreeganeshenterprises1102@gmail.com">shreeganeshenterprises1102@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section social">
+            <h3>Connect</h3>
+            <a href="https://web.whatsapp.com/" class="social-icon whatsapp" target="_blank"><img src="images/icons/whatsapp.svg" alt="WhatsApp"> WhatsApp</a>
+            <a href="https://www.instagram.com/" class="social-icon instagram" target="_blank"><img src="images/icons/instagram.svg" alt="Instagram"> Instagram</a>
+            <a href="https://www.facebook.com/" class="social-icon facebook" target="_blank"><img src="images/icons/facebook.svg" alt="Facebook"> Facebook</a>
+            <a href="https://www.linkedin.com/home" class="social-icon linkedin" target="_blank"><img src="images/icons/linkedin.svg" alt="LinkedIn"> LinkedIn</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Shree Ganesh Enterprises. All Rights Reserved.</p>
+        <p class="developer">Developed by <strong>Deepen Mandve</strong></p>
+    </div>
+</footer>
+
+<script src="js/animations.js"></script>
+<script src="js/script.js"></script>
+<script>
+(function () {
+    const CATEGORY_NAMES = {
+        1: "Industrial Glasswares",
+        2: "Laboratory Glassware",
+        3: "Mechanical Seals",
+        8: "Pure PTFE & Lined Products"
+    };
+
+    const PRODUCTS = [
+        { id: 45,  img: "uploads/pipeline-components.jpg", name: "Borosilicate Glass Pipe Sections", desc: "High-quality borosilicate glass pipe sections designed for transparent and corrosion-resistant pipelines. Ideal for chemical plants and laboratory setups requiring visibility of process flow.", price: 789.0,  maxQty: 900, catId: 1 },
+        { id: 47,  img: "uploads/couplings.jpg", name: "Glass Spacers", desc: "Precision-made glass spacers used to adjust pipeline length between standard fittings. Manufactured from borosilicate glass for high chemical and thermal resistance.", price: 599.0,  maxQty: 200, catId: 1 },
+        { id: 48,  img: "uploads/Shell-and-Tube-Heat-Exchanger-400x306.jpg", name: "Glass Concentric Reducers", desc: "Borosilicate glass concentric reducers for smooth diameter transition in glass pipeline systems. Used where pipeline size changes are required.", price: 599.0,  maxQty: 200, catId: 1 },
+        { id: 49,  img: "uploads/valve233.jpg", name: "Glass 10° Bends", desc: "Borosilicate glass 10-degree bends for slight directional changes in pipelines. Provide smooth flow redirection with minimal resistance.", price: 577.0,  maxQty: 200, catId: 1 },
+        { id: 50,  img: "uploads/sight-glass1.jpg", name: "Sight Glass", desc: "Sight glass is a device used between any kind of non-transparent pipelines to inspect the flow of materials. Essential for monitoring chemical processes in opaque pipe systems.", price: 8999.0, maxQty: 200, catId: 1 },
+        { id: 51,  img: "uploads/1767460972755_couplings.jpg", name: "Glass 90° Bends", desc: "Glass bends are used for directional changes in glass pipeline systems. Available in 90-degree angle for right-angle turns in industrial piping.", price: 7899.0, maxQty: 200, catId: 1 },
+        { id: 52,  img: "uploads/column-components-400x386.jpg", name: "Glass 45° Bends", desc: "Glass bends are used for directional changes in glass pipeline systems. Available in 45-degree angle for gradual pipeline routing.", price: 499.0,  maxQty: 200, catId: 1 },
+        { id: 53,  img: "uploads/1L-Jacketed-Beaker.jpg", name: "Glass U Bends", desc: "Borosilicate glass U bends for looped pipeline connections and flow redirection. Suitable for return loops in chemical processing systems.", price: 877.0,  maxQty: 200, catId: 1 },
+        { id: 54,  img: "uploads/couplings.jpg", name: "Glass Y-Pieces", desc: "Borosilicate glass Y-pieces for angled branch pipeline connections. Used to split or merge fluid flow in industrial glass pipeline systems.", price: 899.0,  maxQty: 100, catId: 1 },
+        { id: 55,  img: "uploads/glass valves1.jpg", name: "Glass Valves", desc: "A wide variety of valves manufactured from borosilicate glass. Suitable for controlling fluid flow in corrosive and high-visibility chemical applications.", price: 5899.0, maxQty: 200, catId: 1 },
+        { id: 56,  img: "uploads/stirrer.jpg", name: "Stirrer", desc: "A variety of stirrers and stirrer drives available to use with glass vessels as a mixing tool in laboratory and industrial chemical processes.", price: 5449.0, maxQty: 200, catId: 1 },
+        { id: 57,  img: "uploads/Rubber Bellow Seal – Type MSI-201RB.png", name: "Rubber Bellow Seal – Type MSI-201RB", desc: "Single-coil rubber bellow mechanical seal for standard industrial pump applications. Provides reliable sealing in corrosive fluid environments.", price: 588.0,  maxQty: 200, catId: 3 },
+        { id: 58,  img: "uploads/Rubber Bellow Seal – Type MSI-202RB.png", name: "Rubber Bellow Seal – Type MSI-202RB", desc: "Double-coil rubber bellow mechanical seal with enhanced flexibility and chemical resistance. Ideal for pumps handling aggressive fluids.", price: 588.0,  maxQty: 200, catId: 3 },
+        { id: 59,  img: "uploads/1767866229396_Rubber Bellow Seal – Type MSI-203RB.png", name: "Rubber Bellow Seal – Type MSI-203RB", desc: "High-performance rubber bellow seal designed for demanding industrial pump sealing applications. Offers excellent resistance to vibration and misalignment.", price: 899.0,  maxQty: 200, catId: 3 },
+        { id: 60,  img: "uploads/1767678753846_Teflon Bellow Seal – Type MSI-301TB.png", name: "Teflon Bellow Seal – Type MSI-301TB", desc: "PTFE (Teflon) bellow mechanical seal for chemically aggressive environments. Provides superior chemical inertness for handling acids, bases, and solvents.", price: 488.0,  maxQty: 200, catId: 3 },
+        { id: 62,  img: "uploads/1767866259931_Teflon Bellow Seal – Type MSI-302TB.png", name: "Teflon Bellow Seal – Type MSI-302TB", desc: "Enhanced Teflon bellow seal with dual coil design for improved axial movement compensation. Suitable for high-temperature chemical pump applications.", price: 588.0,  maxQty: 200, catId: 3 },
+        { id: 63,  img: "uploads/Multi Spring Seal – Type MSI-101U  MSI-101W.png", name: "Multi Spring Seal – Type MSI-101U / MSI-101W", desc: "Multi-spring mechanical seal with unbalanced and wave spring configurations. Provides reliable sealing for general industrial pump applications.", price: 588.0,  maxQty: 200, catId: 3 },
+        { id: 64,  img: "uploads/Multi Spring Seal – Type MSI-102B .png", name: "Multi Spring Seal – Type MSI-102B", desc: "Balanced multi-spring mechanical seal for medium-to-high pressure pump applications. Engineered for reliable performance in industrial fluid handling.", price: 2455.0, maxQty: 200, catId: 3 },
+        { id: 65,  img: "uploads/Multi Spring Seal – Type MSI-103BO  MSI-103BW.png", name: "Multi Spring Seal – Type MSI-103BO / MSI-103BW", desc: "Multi-spring balanced mechanical seal available in open and wave spring variants. Suitable for demanding pump applications requiring precise sealing.", price: 2444.0, maxQty: 200, catId: 3 },
+        { id: 66,  img: "uploads/Multi Spring Seal – Type MSI-104B  MSI-105U  MSI-105B.png", name: "Multi Spring Seal – Type MSI-104B / MSI-105U / MSI-105B", desc: "Versatile multi-spring mechanical seal range covering balanced and unbalanced configurations. Designed for a wide range of industrial pump sealing requirements.", price: 455.0,  maxQty: 200, catId: 3 }
+    ];
+
+    function getParam(name) {
+        return new URLSearchParams(window.location.search).get(name);
+    }
+
+    const idParam = parseInt(getParam("id"), 10);
+    const product = PRODUCTS.find(p => p.id === idParam);
+    const main    = document.getElementById("productDetailMain");
+    const bcName  = document.getElementById("bcProductName");
+
+    if (!product) {
+        main.innerHTML = `
+            <div class="product-not-found">
+                <h2>Product not found</h2>
+                <p>The product you're looking for doesn't exist or has been removed.</p>
+                <a href="products.html" class="btn btn-primary" style="margin-top:20px;display:inline-block">← Back to Products</a>
+            </div>`;
+        return;
+    }
+
+    document.title = product.name + " - Shree Ganesh Enterprises";
+    if (bcName) bcName.textContent = product.name;
+
+    const catName = CATEGORY_NAMES[product.catId] || "Products";
+    const related = PRODUCTS.filter(p => p.catId === product.catId && p.id !== product.id).slice(0, 4);
+
+    const relatedHTML = related.length ? `
+        <section class="related-section">
+            <h2>Related Products</h2>
+            <div class="related-grid">
+                ${related.map(r => `
+                <a href="product.html?id=${r.id}" class="product-card" style="text-decoration:none;">
+                    <img src="${r.img}" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="${r.name}" class="product-img">
+                    <h3>${r.name}</h3>
+                    <div>
+                        <p class="price">₹ <span>${r.price.toLocaleString('en-IN')}</span></p>
+                    </div>
+                    <span class="view-details-btn">View Details →</span>
+                </a>`).join("")}
+            </div>
+        </section>` : "";
+
+    main.innerHTML = `
+        <div class="product-detail-page">
+            <div class="product-detail-grid">
+                <div class="product-detail-img-wrap">
+                    <img src="${product.img}"
+                         onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'"
+                         alt="${product.name}">
+                </div>
+                <div class="product-detail-info">
+                    <span class="product-detail-category">${catName}</span>
+                    <h1 class="product-detail-name">${product.name}</h1>
+                    <div class="product-detail-price">
+                        ₹ ${product.price.toLocaleString('en-IN')}<span>/ unit</span>
+                    </div>
+                    <p class="product-detail-desc">${product.desc}</p>
+                    <div class="product-detail-actions">
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn minus">−</button>
+                            <input type="number" class="qty-input" id="qty" value="1" min="1" max="${product.maxQty}">
+                            <button type="button" class="qty-btn plus">+</button>
+                        </div>
+                        <button type="button" class="add-to-cart-btn" data-product-id="${product.id}">
+                            Add to Cart
+                        </button>
+                        <a href="contact.html" class="product-detail-enquire">Enquire for Bulk / Custom Order</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        ${relatedHTML}`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Shree Ganesh Enterprises</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <style>
+        .cart-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 28px 64px;
+            min-height: 60vh;
+        }
+        .cart-page h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 28px;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 64px 20px;
+            color: var(--gray-500);
+        }
+        .cart-empty svg { width: 72px; height: 72px; margin-bottom: 16px; color: var(--gray-300); }
+        .cart-empty h2 { font-size: 1.25rem; color: var(--gray-700); margin-bottom: 8px; }
+        .cart-empty p { font-size: 15px; margin-bottom: 24px; }
+
+        /* Cart table */
+        .cart-table { width: 100%; border-collapse: collapse; }
+        .cart-table th {
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--gray-500);
+            padding: 0 12px 12px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        .cart-table td {
+            padding: 18px 12px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: middle;
+        }
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .cart-item-img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            padding: 6px;
+            flex-shrink: 0;
+        }
+        .cart-item-name {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--gray-900);
+            text-decoration: none;
+            display: block;
+        }
+        .cart-item-name:hover { color: var(--primary); }
+        .cart-item-cat {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+        .cart-item-price { font-weight: 700; color: var(--gray-900); font-size: 15px; }
+        .cart-item-subtotal { font-weight: 800; color: var(--primary); font-size: 15px; }
+
+        /* Qty control in cart */
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cart-qty-btn {
+            width: 30px; height: 30px;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        .cart-qty-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .cart-qty-input {
+            width: 44px;
+            text-align: center;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 5px 4px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+        }
+        .cart-qty-input:focus { outline: none; border-color: var(--primary); }
+
+        .cart-remove-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-400);
+            padding: 6px;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cart-remove-btn:hover { color: #ef4444; background: #fef2f2; }
+        .cart-remove-btn svg { width: 18px; height: 18px; }
+
+        /* Summary box */
+        .cart-summary {
+            margin-top: 32px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .cart-summary-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: 24px 28px;
+            min-width: 300px;
+        }
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14.5px;
+            color: var(--gray-600, #4b5563);
+            margin-bottom: 10px;
+        }
+        .cart-summary-row.total {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            border-top: 1px solid var(--gray-200);
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+        .cart-summary-row.total span:last-child { color: var(--primary); }
+        .cart-checkout-btn {
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        .cart-checkout-btn:hover { box-shadow: 0 8px 24px rgba(37,99,235,0.45); transform: translateY(-2px); color: #fff; }
+        .cart-continue-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        .cart-continue-btn:hover { color: var(--primary-dark); text-decoration: underline; }
+
+        @media (max-width: 700px) {
+            .cart-page { padding: 24px 16px 48px; }
+            .cart-table th:nth-child(2),
+            .cart-table td:nth-child(2) { display: none; }
+            .cart-summary-box { min-width: 100%; }
+            .cart-summary { justify-content: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-top">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
+                     alt="Shree Ganesh Enterprises Logo">
+            </a>
+            <span>Shree Ganesh Enterprises</span>
+        </div>
+        <div class="header-search desktop-only">
+            <form action="products.html" method="get" class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            </form>
+        </div>
+        <div class="header-icons desktop-only">
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count" id="cart-count">0</span>
+            </a>
+            <div class="auth-buttons">
+                <div id="authGuest">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+                <div id="authUser" class="auth-user-menu" style="display:none">
+                    <span class="user-greeting" id="authUsername"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-menu-btn mobile-only" onclick="toggleMenu()">☰</div>
+        <div class="header-icons-mobile mobile-only">
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count floating" id="cart-count-mobile">0</span>
+            </a>
+        </div>
+    </div>
+    <nav class="header-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="mobile-search mobile-only">
+        <form action="products.html" method="get" class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" name="q" placeholder="Search products..." required>
+            <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        </form>
+    </div>
+    <div class="mobile-only">
+        <div class="mobile-nav-panel" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <hr>
+            <span id="mobileAuthGuest">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </span>
+            <span id="mobileAuthUser" style="display:none">
+                <span class="mobile-username" id="mobileAuthUsername"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </span>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Cart</span>
+    </div>
+</div>
+
+<main>
+    <div class="cart-page">
+        <a href="products.html" class="cart-continue-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Continue Shopping
+        </a>
+        <h1>Your Cart</h1>
+        <div id="cartContent"></div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section about">
+            <h2 class="footer-title">Shree Ganesh Enterprises</h2>
+            <p class="footer-founder-line">Established by Hiral Mandve</p>
+            <p class="footer-desc">Providing high-quality products with excellence and commitment.</p>
+            <div class="footer-contact">
+                <p><strong>Address:</strong> <span>Parnali, Boisar–Tarapur Road, Maharashtra – 401504</span></p>
+                <p><strong>Phone:</strong> <a href="tel:+919370806874">+91 9370806874, +91 9145070635</a></p>
+                <p><strong>Email:</strong> <a href="mailto:shreeganeshenterprises1102@gmail.com">shreeganeshenterprises1102@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section social">
+            <h3>Connect</h3>
+            <a href="https://web.whatsapp.com/" class="social-icon whatsapp" target="_blank"><img src="images/icons/whatsapp.svg" alt="WhatsApp"> WhatsApp</a>
+            <a href="https://www.instagram.com/" class="social-icon instagram" target="_blank"><img src="images/icons/instagram.svg" alt="Instagram"> Instagram</a>
+            <a href="https://www.facebook.com/" class="social-icon facebook" target="_blank"><img src="images/icons/facebook.svg" alt="Facebook"> Facebook</a>
+            <a href="https://www.linkedin.com/home" class="social-icon linkedin" target="_blank"><img src="images/icons/linkedin.svg" alt="LinkedIn"> LinkedIn</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Shree Ganesh Enterprises. All Rights Reserved.</p>
+        <p class="developer">Developed by <strong>Deepen Mandve</strong></p>
+    </div>
+</footer>
+
+<script src="js/animations.js"></script>
+<script src="js/script.js"></script>
+<script>
+(function () {
+    const PRODUCTS = [
+        { id: 45,  img: "uploads/pipeline-components.jpg",                                       name: "Borosilicate Glass Pipe Sections",                         price: 789.0,  catId: 1 },
+        { id: 47,  img: "uploads/couplings.jpg",                                                 name: "Glass Spacers",                                            price: 599.0,  catId: 1 },
+        { id: 48,  img: "uploads/Shell-and-Tube-Heat-Exchanger-400x306.jpg",                     name: "Glass Concentric Reducers",                                price: 599.0,  catId: 1 },
+        { id: 49,  img: "uploads/valve233.jpg",                                                  name: "Glass 10° Bends",                                          price: 577.0,  catId: 1 },
+        { id: 50,  img: "uploads/sight-glass1.jpg",                                              name: "Sight Glass",                                              price: 8999.0, catId: 1 },
+        { id: 51,  img: "uploads/1767460972755_couplings.jpg",                                   name: "Glass 90° Bends",                                          price: 7899.0, catId: 1 },
+        { id: 52,  img: "uploads/column-components-400x386.jpg",                                 name: "Glass 45° Bends",                                          price: 499.0,  catId: 1 },
+        { id: 53,  img: "uploads/1L-Jacketed-Beaker.jpg",                                        name: "Glass U Bends",                                            price: 877.0,  catId: 1 },
+        { id: 54,  img: "uploads/couplings.jpg",                                                 name: "Glass Y-Pieces",                                           price: 899.0,  catId: 1 },
+        { id: 55,  img: "uploads/glass valves1.jpg",                                             name: "Glass Valves",                                             price: 5899.0, catId: 1 },
+        { id: 56,  img: "uploads/stirrer.jpg",                                                   name: "Stirrer",                                                  price: 5449.0, catId: 1 },
+        { id: 57,  img: "uploads/Rubber Bellow Seal – Type MSI-201RB.png",                       name: "Rubber Bellow Seal – MSI-201RB",                           price: 588.0,  catId: 3 },
+        { id: 58,  img: "uploads/Rubber Bellow Seal – Type MSI-202RB.png",                       name: "Rubber Bellow Seal – MSI-202RB",                           price: 588.0,  catId: 3 },
+        { id: 59,  img: "uploads/1767866229396_Rubber Bellow Seal – Type MSI-203RB.png",         name: "Rubber Bellow Seal – MSI-203RB",                           price: 899.0,  catId: 3 },
+        { id: 60,  img: "uploads/1767678753846_Teflon Bellow Seal – Type MSI-301TB.png",         name: "Teflon Bellow Seal – MSI-301TB",                           price: 488.0,  catId: 3 },
+        { id: 62,  img: "uploads/1767866259931_Teflon Bellow Seal – Type MSI-302TB.png",         name: "Teflon Bellow Seal – MSI-302TB",                           price: 588.0,  catId: 3 },
+        { id: 63,  img: "uploads/Multi Spring Seal – Type MSI-101U  MSI-101W.png",               name: "Multi Spring Seal – MSI-101U / MSI-101W",                  price: 588.0,  catId: 3 },
+        { id: 64,  img: "uploads/Multi Spring Seal – Type MSI-102B .png",                        name: "Multi Spring Seal – MSI-102B",                             price: 2455.0, catId: 3 },
+        { id: 65,  img: "uploads/Multi Spring Seal – Type MSI-103BO  MSI-103BW.png",             name: "Multi Spring Seal – MSI-103BO / MSI-103BW",               price: 2444.0, catId: 3 },
+        { id: 66,  img: "uploads/Multi Spring Seal – Type MSI-104B  MSI-105U  MSI-105B.png",     name: "Multi Spring Seal – MSI-104B / MSI-105U / MSI-105B",       price: 455.0,  catId: 3 }
+    ];
+
+    const CAT = { 1: "Industrial Glasswares", 3: "Mechanical Seals" };
+
+    function fmt(n) { return "₹ " + n.toLocaleString("en-IN"); }
+
+    function loadCart() {
+        try { return JSON.parse(localStorage.getItem("sge_cart") || "[]"); }
+        catch(e) { return []; }
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem("sge_cart", JSON.stringify(cart));
+        applyCartCount(cart.reduce((s, i) => s + i.qty, 0));
+    }
+
+    function render() {
+        const cart    = loadCart();
+        const content = document.getElementById("cartContent");
+        if (!content) return;
+
+        if (cart.length === 0) {
+            content.innerHTML = `
+                <div class="cart-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <h2>Your cart is empty</h2>
+                    <p>Browse our products and add items to get started.</p>
+                    <a href="products.html" class="btn btn-primary">Shop Now</a>
+                </div>`;
+            return;
+        }
+
+        let subtotal = 0;
+        const rows = cart.map(item => {
+            const p = PRODUCTS.find(x => x.id == item.id);
+            if (!p) return "";
+            const line = p.price * item.qty;
+            subtotal += line;
+            return `
+            <tr data-id="${p.id}">
+                <td>
+                    <div class="cart-item-info">
+                        <img src="${p.img}" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="${p.name}" class="cart-item-img">
+                        <div>
+                            <a href="product.html?id=${p.id}" class="cart-item-name">${p.name}</a>
+                            <div class="cart-item-cat">${CAT[p.catId] || ""}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="cart-item-price">${fmt(p.price)}</td>
+                <td>
+                    <div class="cart-qty">
+                        <button class="cart-qty-btn" data-action="minus" data-id="${p.id}">−</button>
+                        <input class="cart-qty-input" type="number" value="${item.qty}" min="1" data-id="${p.id}">
+                        <button class="cart-qty-btn" data-action="plus" data-id="${p.id}">+</button>
+                    </div>
+                </td>
+                <td class="cart-item-subtotal">${fmt(line)}</td>
+                <td>
+                    <button class="cart-remove-btn" data-id="${p.id}" title="Remove">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                    </button>
+                </td>
+            </tr>`;
+        }).join("");
+
+        const tax = Math.round(subtotal * 0.18);
+
+        content.innerHTML = `
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+            <div class="cart-summary">
+                <div class="cart-summary-box">
+                    <div class="cart-summary-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+                    <div class="cart-summary-row"><span>GST (18%)</span><span>${fmt(tax)}</span></div>
+                    <div class="cart-summary-row total"><span>Total</span><span>${fmt(subtotal + tax)}</span></div>
+                    <a href="contact.html" class="cart-checkout-btn">Place Order / Enquire</a>
+                </div>
+            </div>`;
+
+        /* Qty and remove controls */
+        content.querySelectorAll(".cart-qty-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const id   = parseInt(btn.dataset.id);
+                const cart = loadCart();
+                const item = cart.find(i => i.id == id);
+                if (!item) return;
+                if (btn.dataset.action === "plus") item.qty++;
+                else if (item.qty > 1) item.qty--;
+                saveCart(cart);
+                render();
+            });
+        });
+
+        content.querySelectorAll(".cart-qty-input").forEach(inp => {
+            inp.addEventListener("change", () => {
+                const id   = parseInt(inp.dataset.id);
+                const qty  = Math.max(1, parseInt(inp.value) || 1);
+                const cart = loadCart();
+                const item = cart.find(i => i.id == id);
+                if (item) { item.qty = qty; saveCart(cart); render(); }
+            });
+        });
+
+        content.querySelectorAll(".cart-remove-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const id   = parseInt(btn.dataset.id);
+                const cart = loadCart().filter(i => i.id != id);
+                saveCart(cart);
+                render();
+            });
+        });
+    }
+
+    render();
+})();
+</script>
+</body>
+</html>

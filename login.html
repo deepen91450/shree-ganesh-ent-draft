@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Shree Ganesh Enterprises</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <style>
+        .auth-page {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-50);
+            padding: 40px 16px;
+        }
+        .auth-card {
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.09);
+        }
+        .auth-logo { text-align: center; margin-bottom: 24px; }
+        .auth-logo img {
+            height: 52px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        .auth-logo h2 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+        .auth-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .auth-sub {
+            color: var(--gray-500);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .auth-form .field-wrap { margin-bottom: 16px; position: relative; }
+        .auth-form input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--gray-900);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+        .auth-form input::placeholder { color: var(--gray-400); }
+        .auth-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        .auth-form input.input-error { border-color: #ef4444; }
+        .field-error {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 4px;
+            display: none;
+        }
+        .field-wrap.has-error .field-error { display: block; }
+        .field-wrap.has-error input { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.12); }
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 13px;
+            color: var(--primary);
+            text-decoration: none;
+            margin-top: -8px;
+            margin-bottom: 18px;
+            transition: color 0.2s;
+        }
+        .forgot-link:hover { color: var(--primary-dark); }
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 18px rgba(37,99,235,0.3);
+            margin-top: 4px;
+        }
+        .auth-submit:hover {
+            box-shadow: 0 8px 28px rgba(37,99,235,0.45);
+            transform: translateY(-2px);
+        }
+        .auth-divider {
+            text-align: center;
+            margin: 20px 0;
+            color: var(--gray-400);
+            font-size: 13px;
+            position: relative;
+        }
+        .auth-divider::before, .auth-divider::after {
+            content: "";
+            position: absolute;
+            top: 50%; width: 42%; height: 1px;
+            background: var(--gray-200);
+        }
+        .auth-divider::before { left: 0; }
+        .auth-divider::after  { right: 0; }
+        .auth-switch {
+            text-align: center;
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+        .auth-switch a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .auth-switch a:hover { color: var(--primary-dark); text-decoration: underline; }
+        @media (max-width: 500px) {
+            .auth-card { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
+                     alt="Shree Ganesh Enterprises Logo">
+            </a>
+            <span>Shree Ganesh Enterprises</span>
+        </div>
+        <div class="mobile-menu-btn mobile-only" onclick="toggleMenu()">☰</div>
+    </div>
+    <nav class="header-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="mobile-only">
+        <div class="mobile-nav-panel" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <hr>
+            <span id="mobileAuthGuest">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </span>
+            <span id="mobileAuthUser" style="display:none">
+                <span class="mobile-username" id="mobileAuthUsername"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </span>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Login</span>
+    </div>
+</div>
+
+<section class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <img src="uploads/logo/logo.svg"
+                 onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
+                 alt="SGE Logo">
+            <h2>Shree Ganesh Enterprises</h2>
+        </div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-sub">Login to your account to continue</p>
+        <form class="auth-form" id="loginForm" action="/login" method="POST" novalidate>
+            <div class="field-wrap">
+                <input type="email" name="email" placeholder="Email address" required>
+                <span class="field-error">Please enter a valid email address.</span>
+            </div>
+            <div class="field-wrap">
+                <input type="password" name="password" placeholder="Password" required minlength="8">
+                <span class="field-error">Password must be at least 8 characters.</span>
+            </div>
+            <a href="#" class="forgot-link">Forgot password?</a>
+            <button type="submit" class="auth-submit">Login</button>
+        </form>
+        <div class="auth-divider">or</div>
+        <p class="auth-switch">Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section about">
+            <h2 class="footer-title">Shree Ganesh Enterprises</h2>
+            <p class="footer-founder-line">Established by Hiral Mandve</p>
+            <p class="footer-desc">Providing high-quality products with excellence and commitment.</p>
+            <div class="footer-contact">
+                <p><strong>Address:</strong> <span>Parnali, Boisar–Tarapur Road, Maharashtra – 401504</span></p>
+                <p><strong>Phone:</strong> <a href="tel:+919370806874">+91 9370806874, +91 9145070635</a></p>
+                <p><strong>Email:</strong> <a href="mailto:shreeganeshenterprises1102@gmail.com">shreeganeshenterprises1102@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section social">
+            <h3>Connect</h3>
+            <a href="https://web.whatsapp.com/" class="social-icon whatsapp" target="_blank"><img src="images/icons/whatsapp.svg" alt="WhatsApp"> WhatsApp</a>
+            <a href="https://www.instagram.com/" class="social-icon instagram" target="_blank"><img src="images/icons/instagram.svg" alt="Instagram"> Instagram</a>
+            <a href="https://www.facebook.com/" class="social-icon facebook" target="_blank"><img src="images/icons/facebook.svg" alt="Facebook"> Facebook</a>
+            <a href="https://www.linkedin.com/home" class="social-icon linkedin" target="_blank"><img src="images/icons/linkedin.svg" alt="LinkedIn"> LinkedIn</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Shree Ganesh Enterprises. All Rights Reserved.</p>
+        <p class="developer">Developed by <strong>Deepen Mandve</strong></p>
+    </div>
+</footer>
+
+<script src="js/animations.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

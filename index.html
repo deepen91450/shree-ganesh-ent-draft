@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Shree Ganesh Enterprises</title>
 
-    <link rel="stylesheet" href="/css/global.css">
-    <link rel="stylesheet" href="/css/components.css">
-    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
 
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/navbar.css">
 
-    <link rel="stylesheet" href="/css/home.css">
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/enquiry.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/enquiry.css">
 </head>
 
 <body>
@@ -28,9 +28,9 @@
 
         <!-- Logo -->
         <div class="header-logo">
-            <a href="/">
-                <img src="/uploads/logo/logo.svg"
-                     onerror="this.onerror=null;this.src='/uploads/logo/1766165916083_logo.png'"
+            <a href="index.html">
+                <img src="uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
                      alt="Shree Ganesh Enterprises Logo">
             </a>
             <span>Shree Ganesh Enterprises</span>
@@ -39,30 +39,28 @@
         <!-- Desktop Search -->
         <div class="header-search desktop-only">
             <form action="/search" method="get" class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="text" name="q" placeholder="Search products..." required>
-                <button type="submit">Search</button>
+                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
             </form>
         </div>
 
         <!-- Desktop Icons -->
         <div class="header-icons desktop-only">
-
-            
-
-
-            
-            
-
-            <!-- Logout -->
-            
-
-            <!-- Guest -->
-            <span>
-                <div class="auth-buttons">
-                    <a href="/login" class="btn-login">Login</a>
-                    <a href="/signup" class="btn-signup">Sign Up</a>
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count" id="cart-count">0</span>
+            </a>
+            <div class="auth-buttons">
+                <div id="authGuest">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
                 </div>
-            </span>
+                <div id="authUser" class="auth-user-menu" style="display:none">
+                    <span class="user-greeting" id="authUsername"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
         </div>
 
         <!-- Mobile Menu Button -->
@@ -70,7 +68,10 @@
 
         <!-- Mobile Cart -->
         <div class="header-icons-mobile mobile-only">
-            
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count floating" id="cart-count-mobile">0</span>
+            </a>
         </div>
 
 
@@ -78,10 +79,10 @@
 
     <!-- NAVBAR INCLUDED HERE -->
     <nav class="header-nav">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/products" class="nav-link">Products</a>
-        <a href="/about" class="nav-link">About</a>
-        <a href="/contact" class="nav-link ">Contact</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
     </nav>
 
     <!-- MOBILE SEARCH -->
@@ -96,10 +97,10 @@
     <div class="mobile-only">
         <div class="mobile-nav-panel" id="mobileNav">
 
-            <a href="/">Home</a>
-            <a href="/products">Products</a>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
 
             <hr>
 
@@ -111,9 +112,13 @@
             
 
             <!-- Guest -->
-            <span>
-                <a href="/login">Login</a>
-                <a href="/signup">Sign Up</a>
+            <span id="mobileAuthGuest">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </span>
+            <span id="mobileAuthUser" style="display:none">
+                <span class="mobile-username" id="mobileAuthUsername"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
             </span>
 
         </div>
@@ -128,8 +133,8 @@
 
         <div id="heroSlider" class="hero-slider">
             <div class="hero-slide">
-                <img src="/uploads/hero/1764840345116-ChatGPT Image Dec 4, 2025, 02_51_01 PM.png"
-                     onerror="this.onerror=null;this.src='/uploads/hero/hero-1.svg';this.style.filter='none'"
+                <img src="uploads/hero/1764840345116-ChatGPT Image Dec 4, 2025, 02_51_01 PM.png"
+                     onerror="this.onerror=null;this.src='uploads/hero/hero-1.svg';this.style.filter='none'"
                      alt="Industrial &amp; Lab Products Supplier">
                 <div class="hero-content">
                     <h1>Industrial &amp; Lab Products</h1>
@@ -137,8 +142,8 @@
                 </div>
             </div>
             <div class="hero-slide">
-                <img src="/uploads/hero/1764846390954-ChatGPT Image Dec 4, 2025, 04_28_46 PM.png"
-                     onerror="this.onerror=null;this.src='/uploads/hero/hero-2.svg';this.style.filter='none'"
+                <img src="uploads/hero/1764846390954-ChatGPT Image Dec 4, 2025, 04_28_46 PM.png"
+                     onerror="this.onerror=null;this.src='uploads/hero/hero-2.svg';this.style.filter='none'"
                      alt="Mechanical Seals &amp; Lab Glassware">
                 <div class="hero-content">
                     <h1>Mechanical Seals &amp; Glassware</h1>
@@ -146,8 +151,8 @@
                 </div>
             </div>
             <div class="hero-slide">
-                <img src="/uploads/hero/1764846454213-ChatGPT Image Dec 4, 2025, 04_01_27 PM.png"
-                     onerror="this.onerror=null;this.src='/uploads/hero/hero-3.svg';this.style.filter='none'"
+                <img src="uploads/hero/1764846454213-ChatGPT Image Dec 4, 2025, 04_01_27 PM.png"
+                     onerror="this.onerror=null;this.src='uploads/hero/hero-3.svg';this.style.filter='none'"
                      alt="PTFE Lined &amp; Engineering Components">
                 <div class="hero-content">
                     <h1>PTFE Lined &amp; Valves</h1>
@@ -168,7 +173,7 @@
         <div class="category-grid">
 
             <div class="category-card reveal">
-                <img src="/uploads/categories/1764015858579-industrial-glassware.jpg" onerror="this.onerror=null;this.src='/uploads/categories/industrial-glassware.svg'" alt="category-image">
+                <img src="uploads/categories/1764015858579-industrial-glassware.jpg" onerror="this.onerror=null;this.src='uploads/categories/industrial-glassware.svg'" alt="category-image">
 
                 <h3>Industrial Glasswares</h3>
 
@@ -178,7 +183,7 @@
             </div>
 
             <div class="category-card reveal">
-                <img src="/uploads/categories/1764016189349-Laboratory-Glassware.png" onerror="this.onerror=null;this.src='/uploads/categories/laboratory-glassware.svg'" alt="category-image">
+                <img src="uploads/categories/1764016189349-Laboratory-Glassware.png" onerror="this.onerror=null;this.src='uploads/categories/laboratory-glassware.svg'" alt="category-image">
 
                 <h3>Laboratory Glassware</h3>
 
@@ -188,7 +193,7 @@
             </div>
 
             <div class="category-card reveal">
-                <img src="/uploads/categories/1764016346194-mechanical-seals.jpg" onerror="this.onerror=null;this.src='/uploads/categories/mechanical-seals.svg'" alt="category-image">
+                <img src="uploads/categories/1764016346194-mechanical-seals.jpg" onerror="this.onerror=null;this.src='uploads/categories/mechanical-seals.svg'" alt="category-image">
 
                 <h3>Mechanical Seals</h3>
 
@@ -198,7 +203,7 @@
             </div>
 
             <div class="category-card reveal">
-                <img src="/uploads/categories/1764017825547-1000175126.jpg" onerror="this.onerror=null;this.src='/uploads/categories/ptfe-lined.svg'" alt="category-image">
+                <img src="uploads/categories/1764017825547-1000175126.jpg" onerror="this.onerror=null;this.src='uploads/categories/ptfe-lined.svg'" alt="category-image">
 
                 <h3>Pure PTFE &amp; Lined Products</h3>
 
@@ -217,28 +222,28 @@
         <div class="why-grid">
             <div class="why-card reveal">
                 <div class="icon-circle">
-                    <img src="/images/why-choose-us/quality.svg" alt="Premium Quality">
+                    <img src="images/why-choose-us/quality.svg" alt="Premium Quality">
                 </div>
                 <h3>Premium Quality</h3>
                 <p>We provide high-grade industrial products with guaranteed durability and performance.</p>
             </div>
             <div class="why-card reveal">
                 <div class="icon-circle">
-                    <img src="/images/why-choose-us/experience.svg" alt="15+ Years Experience">
+                    <img src="images/why-choose-us/experience.svg" alt="15+ Years Experience">
                 </div>
                 <h3>15+ Years Experience</h3>
                 <p>Trusted by industries across India for reliable glassware &amp; precision components.</p>
             </div>
             <div class="why-card reveal">
                 <div class="icon-circle">
-                    <img src="/images/why-choose-us/support.svg" alt="Dedicated Support">
+                    <img src="images/why-choose-us/support.svg" alt="Dedicated Support">
                 </div>
                 <h3>Dedicated Support</h3>
                 <p>Quick response and expert guidance for product selection &amp; enquiries.</p>
             </div>
             <div class="why-card reveal">
                 <div class="icon-circle">
-                    <img src="/images/why-choose-us/delivery.svg" alt="Fast Delivery">
+                    <img src="images/why-choose-us/delivery.svg" alt="Fast Delivery">
                 </div>
                 <h3>Fast Delivery</h3>
                 <p>Efficient supply chain ensuring timely delivery across all locations.</p>
@@ -287,12 +292,12 @@
         <div class="footer-section links">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/about">About Us</a></li>
-                <li><a href="/products">Products</a></li>
-                <li><a href="/categories">Categories</a></li>
-                <li><a href="/contact">Contact</a></li>
-                <li><a href="/contact">Enquiry</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="products.html">Categories</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html">Enquiry</a></li>
             </ul>
         </div>
 
@@ -304,7 +309,7 @@
             <a href="https://web.whatsapp.com/"
                class="social-icon whatsapp"
                target="_blank">
-                <img src="/images/icons/whatsapp.svg" alt="WhatsApp">
+                <img src="images/icons/whatsapp.svg" alt="WhatsApp">
                 WhatsApp
             </a>
 
@@ -312,7 +317,7 @@
             <a href="https://www.instagram.com/"
                class="social-icon instagram"
                target="_blank">
-                <img src="/images/icons/instagram.svg" alt="Instagram">
+                <img src="images/icons/instagram.svg" alt="Instagram">
                 Instagram
             </a>
 
@@ -320,7 +325,7 @@
             <a href="https://www.facebook.com/"
                class="social-icon facebook"
                target="_blank">
-                <img src="/images/icons/facebook.svg" alt="Facebook">
+                <img src="images/icons/facebook.svg" alt="Facebook">
                 Facebook
             </a>
 
@@ -328,7 +333,7 @@
             <a href="https://www.linkedin.com/home"
                class="social-icon linkedin"
                target="_blank">
-                <img src="/images/icons/linkedin.svg" alt="LinkedIn">
+                <img src="images/icons/linkedin.svg" alt="LinkedIn">
                 LinkedIn
             </a>
         </div>
@@ -347,8 +352,8 @@
 
 </footer>
 
-<script src="/js/animations.js"></script>
-<script src="/js/script.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/script.js"></script>
 
 <script>
     let index = 0;

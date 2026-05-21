@@ -308,26 +308,27 @@
 }
 
 .why-card:nth-child(1) .icon-circle {
-    background: linear-gradient(135deg, #dbeafe, #eff6ff);
-    box-shadow: 0 8px 24px rgba(37,99,235,0.18);
+    background: transparent;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.3);
 }
 .why-card:nth-child(2) .icon-circle {
-    background: linear-gradient(135deg, #fef3c7, #fffbeb);
-    box-shadow: 0 8px 24px rgba(245,158,11,0.18);
+    background: transparent;
+    box-shadow: 0 8px 24px rgba(245,158,11,0.3);
 }
 .why-card:nth-child(3) .icon-circle {
-    background: linear-gradient(135deg, #d1fae5, #ecfdf5);
-    box-shadow: 0 8px 24px rgba(16,185,129,0.18);
+    background: transparent;
+    box-shadow: 0 8px 24px rgba(16,185,129,0.3);
 }
 .why-card:nth-child(4) .icon-circle {
-    background: linear-gradient(135deg, #fce7f3, #fdf2f8);
-    box-shadow: 0 8px 24px rgba(236,72,153,0.18);
+    background: transparent;
+    box-shadow: 0 8px 24px rgba(139,92,246,0.3);
 }
 
 .why-card img {
-    width: 52px;
-    height: 52px;
+    width: 88px;
+    height: 88px;
     object-fit: contain;
+    border-radius: 50%;
 }
 
 .why-card h3 {

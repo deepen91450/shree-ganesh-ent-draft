@@ -156,6 +156,143 @@
         }
     });
 
+    /* ── SHARED PARTICLE FACTORY ── */
+    function createParticleSystem(container, opts) {
+        opts = opts || {};
+        const COUNT  = opts.count  || 75;
+        const DIST   = opts.dist   || 90;
+        const MOUSE_RADIUS = 100;
+
+        const canvas = document.createElement("canvas");
+        canvas.style.cssText =
+            "position:absolute;top:0;left:0;width:100%;height:100%;" +
+            "pointer-events:none;z-index:" + (opts.zIndex || 2) + ";opacity:" + (opts.opacity || 0.4) + ";";
+        const pos = window.getComputedStyle(container).position;
+        if (pos === "static") container.style.position = "relative";
+        if (window.getComputedStyle(container).overflow === "visible") container.style.overflow = "hidden";
+        container.insertBefore(canvas, container.firstChild);
+
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let mouse = { x: -9999, y: -9999 };
+
+        function resize() {
+            canvas.width  = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+        }
+
+        function rand(a, b) { return a + Math.random() * (b - a); }
+
+        function makeParticle() {
+            return {
+                x: rand(0, canvas.width),
+                y: rand(0, canvas.height),
+                r:    rand(0.7, 2.5),
+                dx:   rand(-0.28, 0.28),
+                dy:   rand(-0.55, 0.05),
+                alpha: rand(0.1, 0.55),
+                hue:  Math.random() < 0.4 ? 38 : 214,
+                ox: 0, oy: 0
+            };
+        }
+
+        function resetParticle(p) {
+            p.x = rand(0, canvas.width);
+            p.y = canvas.height + 8;
+            p.dx = rand(-0.28, 0.28);
+            p.dy = rand(-0.55, -0.1);
+            p.alpha = rand(0.1, 0.55);
+            p.ox = 0; p.oy = 0;
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        for (let i = 0; i < COUNT; i++) particles.push(makeParticle());
+
+        /* Track mouse relative to canvas */
+        container.addEventListener("mousemove", function(e) {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        }, { passive: true });
+        container.addEventListener("mouseleave", function() {
+            mouse.x = -9999; mouse.y = -9999;
+        }, { passive: true });
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            /* Connection lines */
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const d  = Math.sqrt(dx * dx + dy * dy);
+                    if (d < DIST) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(147,197,253,${0.1 * (1 - d / DIST)})`;
+                        ctx.lineWidth = 0.65;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            /* Dots + mouse repulsion */
+            particles.forEach(p => {
+                /* Mouse repulsion */
+                const mdx = p.x - mouse.x;
+                const mdy = p.y - mouse.y;
+                const md  = Math.sqrt(mdx * mdx + mdy * mdy);
+                if (md < MOUSE_RADIUS && md > 0) {
+                    const force = (MOUSE_RADIUS - md) / MOUSE_RADIUS;
+                    p.ox = (mdx / md) * force * 2.5;
+                    p.oy = (mdy / md) * force * 2.5;
+                } else {
+                    p.ox *= 0.88;
+                    p.oy *= 0.88;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${p.hue},85%,72%,${p.alpha})`;
+                ctx.fill();
+
+                p.x += p.dx + p.ox;
+                p.y += p.dy + p.oy;
+
+                if (p.y < -8) resetParticle(p);
+                if (p.x < -5) p.x = canvas.width + 5;
+                if (p.x > canvas.width + 5) p.x = -5;
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    }
+
+    /* ── BANNER / HERO PARTICLES ── */
+    function initHeroParticles() {
+        const hero =
+            document.querySelector(".hero-section") ||
+            document.querySelector(".about-hero") ||
+            document.querySelector(".contact-header") ||
+            document.querySelector(".category-page-hero") ||
+            document.querySelector(".category-banner");
+        if (!hero) return;
+        createParticleSystem(hero, { count: 80, dist: 90, zIndex: 2, opacity: 0.38 });
+    }
+
+    /* ── FOOTER PARTICLES ── */
+    function initFooterParticles() {
+        const footer = document.querySelector("footer.footer");
+        if (!footer) return;
+        createParticleSystem(footer, { count: 70, dist: 80, zIndex: 0, opacity: 0.42 });
+    }
+
     /* ── INIT ── */
     document.addEventListener("DOMContentLoaded", () => {
         attachReveal();
@@ -166,6 +303,8 @@
     window.addEventListener("load", () => {
         attachReveal();
         attachCounters();
+        initHeroParticles();
+        initFooterParticles();
     });
 
 })();

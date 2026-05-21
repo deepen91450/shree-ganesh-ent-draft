@@ -166,3 +166,39 @@ select:focus {
     color: var(--danger);
     border-left-color: var(--danger);
 }
+
+/* BREADCRUMB */
+.breadcrumb-bar {
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+}
+.breadcrumb-inner {
+    max-width: 1400px;
+    margin: auto;
+    padding: 11px 28px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+.breadcrumb-inner a {
+    color: var(--gray-500);
+    text-decoration: none;
+    transition: color 0.2s;
+    padding: 2px 0;
+}
+.breadcrumb-inner a:hover { color: var(--primary); }
+.breadcrumb-inner .bc-sep {
+    color: var(--gray-300);
+    margin: 0 7px;
+    font-size: 11px;
+    line-height: 1;
+}
+.breadcrumb-inner .bc-current {
+    color: var(--gray-800);
+    font-weight: 600;
+}
+@media (max-width: 900px) {
+    .breadcrumb-inner { padding: 10px 16px; }
+}

@@ -9,15 +9,15 @@
     <meta name="_csrf" content="sPARDkwpV793d39D9nwW19AmMfGevwToRvCtFxkSz74LfP6ug5J1PnlNZY5aQkonkFEitudFHMisjWbFfsKadCoqrYs4GMyb"/>
     <meta name="_csrf_header" content="X-CSRF-TOKEN"/>
 
-    <link rel="stylesheet" href="/css/global.css">
-    <link rel="stylesheet" href="/css/components.css">
-    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
 
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/navbar.css">
-    <link rel="stylesheet" href="/css/products.css">
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/categories-list.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/categories-list.css">
 </head>
 
 <body>
@@ -30,9 +30,9 @@
 
         <!-- Logo -->
         <div class="header-logo">
-            <a href="/">
-                <img src="/uploads/logo/logo.svg"
-                     onerror="this.onerror=null;this.src='/uploads/logo/1766165916083_logo.png'"
+            <a href="index.html">
+                <img src="uploads/logo/logo.svg"
+                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
                      alt="Shree Ganesh Enterprises Logo">
             </a>
             <span>Shree Ganesh Enterprises</span>
@@ -41,30 +41,28 @@
         <!-- Desktop Search -->
         <div class="header-search desktop-only">
             <form action="/search" method="get" class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="text" name="q" placeholder="Search products..." required>
-                <button type="submit">Search</button>
+                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
             </form>
         </div>
 
         <!-- Desktop Icons -->
         <div class="header-icons desktop-only">
-
-            
-
-
-            
-            
-
-            <!-- Logout -->
-            
-
-            <!-- Guest -->
-            <span>
-                <div class="auth-buttons">
-                    <a href="/login" class="btn-login">Login</a>
-                    <a href="/signup" class="btn-signup">Sign Up</a>
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count" id="cart-count">0</span>
+            </a>
+            <div class="auth-buttons">
+                <div id="authGuest">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
                 </div>
-            </span>
+                <div id="authUser" class="auth-user-menu" style="display:none">
+                    <span class="user-greeting" id="authUsername"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
         </div>
 
         <!-- Mobile Menu Button -->
@@ -72,7 +70,10 @@
 
         <!-- Mobile Cart -->
         <div class="header-icons-mobile mobile-only">
-            
+            <a href="cart.html" class="cart-icon-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-icon-count floating" id="cart-count-mobile">0</span>
+            </a>
         </div>
 
 
@@ -80,10 +81,10 @@
 
     <!-- NAVBAR INCLUDED HERE -->
     <nav class="header-nav">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/products" class="nav-link">Products</a>
-        <a href="/about" class="nav-link">About</a>
-        <a href="/contact" class="nav-link ">Contact</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
     </nav>
 
     <!-- MOBILE SEARCH -->
@@ -98,10 +99,10 @@
     <div class="mobile-only">
         <div class="mobile-nav-panel" id="mobileNav">
 
-            <a href="/">Home</a>
-            <a href="/products">Products</a>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
 
             <hr>
 
@@ -113,9 +114,13 @@
             
 
             <!-- Guest -->
-            <span>
-                <a href="/login">Login</a>
-                <a href="/signup">Sign Up</a>
+            <span id="mobileAuthGuest">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </span>
+            <span id="mobileAuthUser" style="display:none">
+                <span class="mobile-username" id="mobileAuthUsername"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
             </span>
 
         </div>
@@ -128,6 +133,14 @@
 
 <main class="product-page">
 
+<div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current" id="breadcrumbCurrent">Products</span>
+    </div>
+</div>
+
     <!-- CATEGORY GRID -->
     <section class="category-section">
 
@@ -136,54 +149,59 @@
         <div class="category-grid">
             <div class="category-card">
                 <div class="cat-img-box">
-                    <img src="/uploads/categories/1764015858579-industrial-glassware.jpg"
-                         onerror="this.onerror=null;this.src='/uploads/categories/industrial-glassware.svg'"
+                    <img src="uploads/categories/1764015858579-industrial-glassware.jpg"
+                         onerror="this.onerror=null;this.src='uploads/categories/industrial-glassware.svg'"
                          alt="Industrial Glasswares">
                 </div>
                 <h3>Industrial Glasswares</h3>
-                <a class="btn btn-primary" href="/categories/1">View Products →</a>
+                <a class="btn btn-primary" href="#products-section" data-filter-cat="1">View Products →</a>
             </div>
             <div class="category-card">
                 <div class="cat-img-box">
-                    <img src="/uploads/categories/1764016189349-Laboratory-Glassware.png"
-                         onerror="this.onerror=null;this.src='/uploads/categories/laboratory-glassware.svg'"
+                    <img src="uploads/categories/1764016189349-Laboratory-Glassware.png"
+                         onerror="this.onerror=null;this.src='uploads/categories/laboratory-glassware.svg'"
                          alt="Laboratory Glassware">
                 </div>
                 <h3>Laboratory Glassware</h3>
-                <a class="btn btn-primary" href="/categories/2">View Products →</a>
+                <a class="btn btn-primary" href="#products-section" data-filter-cat="2">View Products →</a>
             </div>
             <div class="category-card">
                 <div class="cat-img-box">
-                    <img src="/uploads/categories/1764016346194-mechanical-seals.jpg"
-                         onerror="this.onerror=null;this.src='/uploads/categories/mechanical-seals.svg'"
+                    <img src="uploads/categories/1764016346194-mechanical-seals.jpg"
+                         onerror="this.onerror=null;this.src='uploads/categories/mechanical-seals.svg'"
                          alt="Mechanical Seals">
                 </div>
                 <h3>Mechanical Seals</h3>
-                <a class="btn btn-primary" href="/categories/3">View Products →</a>
+                <a class="btn btn-primary" href="#products-section" data-filter-cat="3">View Products →</a>
             </div>
             <div class="category-card">
                 <div class="cat-img-box">
-                    <img src="/uploads/categories/1764017825547-1000175126.jpg"
-                         onerror="this.onerror=null;this.src='/uploads/categories/ptfe-lined.svg'"
+                    <img src="uploads/categories/1764017825547-1000175126.jpg"
+                         onerror="this.onerror=null;this.src='uploads/categories/ptfe-lined.svg'"
                          alt="Pure PTFE &amp; Lined Products">
                 </div>
                 <h3>Pure PTFE &amp; Lined Products</h3>
-                <a class="btn btn-primary" href="/categories/8">View Products →</a>
+                <a class="btn btn-primary" href="#products-section" data-filter-cat="8">View Products →</a>
             </div>
         </div>
 
     </section>
 
     <!-- PRODUCT GRID -->
-    <section class="product-section">
+    <section class="product-section" id="products-section">
 
-        <h2>Our Products</h2>
+        <div class="products-header">
+            <h2 id="productsSectionTitle">Our Products</h2>
+            <button class="clear-filter-btn" id="clearFilter" style="display:none" onclick="clearCategoryFilter()">✕ Show All</button>
+        </div>
+
+        <p id="noProductsMsg" style="display:none;text-align:center;padding:40px;color:var(--gray-500);font-size:1rem;">No products found in this category yet.</p>
 
         <div class="product-grid">
 
-            <div class="product-card" data-url="/product/45">
+            <div class="product-card" data-url="product.html?id=45">
 
-                <img src="/uploads/pipeline-components.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/pipeline-components.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Borosilicate Glass Pipe Sections</h3>
 
@@ -214,15 +232,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/45">
+                   href="product.html?id=45">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/47">
+            <div class="product-card" data-url="product.html?id=47">
 
-                <img src="/uploads/couplings.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/couplings.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass Spacers</h3>
 
@@ -253,15 +271,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/47">
+                   href="product.html?id=47">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/48">
+            <div class="product-card" data-url="product.html?id=48">
 
-                <img src="/uploads/Shell-and-Tube-Heat-Exchanger-400x306.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/Shell-and-Tube-Heat-Exchanger-400x306.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass Concentric Reducers</h3>
 
@@ -292,15 +310,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/48">
+                   href="product.html?id=48">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/49">
+            <div class="product-card" data-url="product.html?id=49">
 
-                <img src="/uploads/valve233.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/valve233.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass 10° Bends</h3>
 
@@ -331,15 +349,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/49">
+                   href="product.html?id=49">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/50">
+            <div class="product-card" data-url="product.html?id=50">
 
-                <img src="/uploads/sight-glass1.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/sight-glass1.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Sight Glass</h3>
 
@@ -370,15 +388,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/50">
+                   href="product.html?id=50">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/51">
+            <div class="product-card" data-url="product.html?id=51">
 
-                <img src="/uploads/1767460972755_couplings.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/1767460972755_couplings.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass 90° Bends</h3>
 
@@ -409,15 +427,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/51">
+                   href="product.html?id=51">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/52">
+            <div class="product-card" data-url="product.html?id=52">
 
-                <img src="/uploads/column-components-400x386.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/column-components-400x386.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3> Glass  45° BENDS</h3>
 
@@ -448,15 +466,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/52">
+                   href="product.html?id=52">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/53">
+            <div class="product-card" data-url="product.html?id=53">
 
-                <img src="/uploads/1L-Jacketed-Beaker.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/1L-Jacketed-Beaker.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass U BENDS</h3>
 
@@ -487,15 +505,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/53">
+                   href="product.html?id=53">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/54">
+            <div class="product-card" data-url="product.html?id=54">
 
-                <img src="/uploads/couplings.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/couplings.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass Y-Pieces</h3>
 
@@ -526,15 +544,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/54">
+                   href="product.html?id=54">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/55">
+            <div class="product-card" data-url="product.html?id=55">
 
-                <img src="/uploads/glass valves1.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/glass valves1.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Glass Valves</h3>
 
@@ -565,15 +583,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/55">
+                   href="product.html?id=55">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/56">
+            <div class="product-card" data-url="product.html?id=56">
 
-                <img src="/uploads/stirrer.jpg" onerror="this.onerror=null;this.src='/uploads/products/glass-product.svg'" alt="Product">
+                <img src="uploads/stirrer.jpg" onerror="this.onerror=null;this.src='uploads/products/glass-product.svg'" alt="Product">
 
                 <h3>Stirrer</h3>
 
@@ -604,15 +622,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/56">
+                   href="product.html?id=56">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/57">
+            <div class="product-card" data-url="product.html?id=57">
 
-                <img src="/uploads/Rubber Bellow Seal – Type MSI-201RB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/Rubber Bellow Seal – Type MSI-201RB.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3> Rubber Bellow Seal – Type MSI-201RB</h3>
 
@@ -643,15 +661,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/57">
+                   href="product.html?id=57">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/58">
+            <div class="product-card" data-url="product.html?id=58">
 
-                <img src="/uploads/Rubber Bellow Seal – Type MSI-202RB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/Rubber Bellow Seal – Type MSI-202RB.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3> Rubber Bellow Seal – Type MSI-202RB</h3>
 
@@ -682,15 +700,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/58">
+                   href="product.html?id=58">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/59">
+            <div class="product-card" data-url="product.html?id=59">
 
-                <img src="/uploads/1767866229396_Rubber Bellow Seal – Type MSI-203RB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/1767866229396_Rubber Bellow Seal – Type MSI-203RB.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3>Rubber Bellow Seal – Type MSI-203RB </h3>
 
@@ -721,15 +739,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/59">
+                   href="product.html?id=59">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/60">
+            <div class="product-card" data-url="product.html?id=60">
 
-                <img src="/uploads/1767678753846_Teflon Bellow Seal – Type MSI-301TB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/1767678753846_Teflon Bellow Seal – Type MSI-301TB.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3>Teflon Bellow Seal – Type MSI-301TB</h3>
 
@@ -760,15 +778,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/60">
+                   href="product.html?id=60">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/62">
+            <div class="product-card" data-url="product.html?id=62">
 
-                <img src="/uploads/1767866259931_Teflon Bellow Seal – Type MSI-302TB.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/1767866259931_Teflon Bellow Seal – Type MSI-302TB.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3> Teflon Bellow Seal – Type MSI-302TB</h3>
 
@@ -799,15 +817,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/62">
+                   href="product.html?id=62">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/63">
+            <div class="product-card" data-url="product.html?id=63">
 
-                <img src="/uploads/Multi Spring Seal – Type MSI-101U  MSI-101W.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/Multi Spring Seal – Type MSI-101U  MSI-101W.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3> Multi Spring Seal – Type MSI-101U / MSI-101W</h3>
 
@@ -838,15 +856,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/63">
+                   href="product.html?id=63">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/64">
+            <div class="product-card" data-url="product.html?id=64">
 
-                <img src="/uploads/Multi Spring Seal – Type MSI-102B .png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/Multi Spring Seal – Type MSI-102B .png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3>Multi Spring Seal – Type MSI-102B </h3>
 
@@ -877,15 +895,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/64">
+                   href="product.html?id=64">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/65">
+            <div class="product-card" data-url="product.html?id=65">
 
-                <img src="/uploads/Multi Spring Seal – Type MSI-103BO  MSI-103BW.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/Multi Spring Seal – Type MSI-103BO  MSI-103BW.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3> Multi Spring Seal – Type MSI-103BO / MSI-103BW</h3>
 
@@ -916,15 +934,15 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/65">
+                   href="product.html?id=65">
                     View Details →
                 </a>
 
             </div>
 
-            <div class="product-card" data-url="/product/66">
+            <div class="product-card" data-url="product.html?id=66">
 
-                <img src="/uploads/Multi Spring Seal – Type MSI-104B  MSI-105U  MSI-105B.png" onerror="this.onerror=null;this.src='/uploads/products/seal-product.svg'" alt="Product">
+                <img src="uploads/Multi Spring Seal – Type MSI-104B  MSI-105U  MSI-105B.png" onerror="this.onerror=null;this.src='uploads/products/seal-product.svg'" alt="Product">
 
                 <h3>Multi Spring Seal – Type MSI-104B / MSI-105U / MSI-105B</h3>
 
@@ -955,7 +973,7 @@
                 
 
                 <a class="view-details-btn"
-                   href="/product/66">
+                   href="product.html?id=66">
                     View Details →
                 </a>
 
@@ -964,19 +982,10 @@
         </div>
 
         <!-- PAGINATION -->
-        <div class="pagination">
-
-            
-
-            <span>
-                Page <span>1</span>
-                of <span>2</span>
-            </span>
-
-            <a href="/products?page=1&amp;size=20">
-                Next →
-            </a>
-
+        <div class="pagination" id="pagination">
+            <a href="#" class="page-btn prev-page" id="prevPage" style="display:none">← Prev</a>
+            <span class="page-info">Page <span id="curPage">1</span> of <span id="totalPages">1</span></span>
+            <a href="#" class="page-btn next-page" id="nextPage">Next →</a>
         </div>
 
     </section>
@@ -1021,12 +1030,12 @@
         <div class="footer-section links">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/about">About Us</a></li>
-                <li><a href="/products">Products</a></li>
-                <li><a href="/categories">Categories</a></li>
-                <li><a href="/contact">Contact</a></li>
-                <li><a href="/contact">Enquiry</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="products.html">Categories</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html">Enquiry</a></li>
             </ul>
         </div>
 
@@ -1038,7 +1047,7 @@
             <a href="https://web.whatsapp.com/"
                class="social-icon whatsapp"
                target="_blank">
-                <img src="/images/icons/whatsapp.svg" alt="WhatsApp">
+                <img src="images/icons/whatsapp.svg" alt="WhatsApp">
                 WhatsApp
             </a>
 
@@ -1046,7 +1055,7 @@
             <a href="https://www.instagram.com/"
                class="social-icon instagram"
                target="_blank">
-                <img src="/images/icons/instagram.svg" alt="Instagram">
+                <img src="images/icons/instagram.svg" alt="Instagram">
                 Instagram
             </a>
 
@@ -1054,7 +1063,7 @@
             <a href="https://www.facebook.com/"
                class="social-icon facebook"
                target="_blank">
-                <img src="/images/icons/facebook.svg" alt="Facebook">
+                <img src="images/icons/facebook.svg" alt="Facebook">
                 Facebook
             </a>
 
@@ -1062,7 +1071,7 @@
             <a href="https://www.linkedin.com/home"
                class="social-icon linkedin"
                target="_blank">
-                <img src="/images/icons/linkedin.svg" alt="LinkedIn">
+                <img src="images/icons/linkedin.svg" alt="LinkedIn">
                 LinkedIn
             </a>
         </div>
@@ -1082,8 +1091,8 @@
 </footer>
 
 <!-- ONLY GLOBAL SCRIPT -->
-<script src="/js/animations.js"></script>
-<script src="/js/script.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/script.js"></script>
 
 <script>
     function openProductCard(event, card) {
@@ -1095,7 +1104,93 @@
 
         window.location.href = card.dataset.url;
     }
+
+    /* ── CATEGORY MAP (product id → category id) ── */
+    const CATEGORY_MAP = {
+        45:1, 47:1, 48:1, 49:1, 50:1, 51:1, 52:1, 53:1, 54:1, 55:1, 56:1,
+        57:3, 58:3, 59:3, 60:3, 62:3, 63:3, 64:3, 65:3, 66:3
+    };
+
+    const CATEGORY_NAMES = { 1:"Industrial Glasswares", 2:"Laboratory Glassware", 3:"Mechanical Seals", 8:"Pure PTFE & Lined Products" };
+
+    /* Assign data-category to each card */
+    document.querySelectorAll(".product-card[data-url]").forEach(card => {
+        const m = card.dataset.url.match(/\/product\/(\d+)/);
+        if (m) card.dataset.category = CATEGORY_MAP[+m[1]] || "0";
+    });
+
+    /* ── FILTER + PAGINATION ── */
+    (function () {
+        const ITEMS_PER_PAGE = 12;
+        let currentPage = 1;
+        let activeFilter = null;
+
+        const curPageEl = document.getElementById("curPage");
+        const totalEl   = document.getElementById("totalPages");
+        const prevBtn   = document.getElementById("prevPage");
+        const nextBtn   = document.getElementById("nextPage");
+        const noMsg     = document.getElementById("noProductsMsg");
+        const titleEl   = document.getElementById("productsSectionTitle");
+        const clearBtn  = document.getElementById("clearFilter");
+
+        function allCards() {
+            return Array.from(document.querySelectorAll(".product-grid .product-card"));
+        }
+        function filtered() {
+            if (!activeFilter) return allCards();
+            return allCards().filter(c => c.dataset.category == activeFilter);
+        }
+
+        function render() {
+            const cards = filtered();
+            const total = Math.max(1, Math.ceil(cards.length / ITEMS_PER_PAGE));
+            currentPage = Math.max(1, Math.min(currentPage, total));
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const end   = start + ITEMS_PER_PAGE;
+
+            allCards().forEach(c => c.style.display = "none");
+            cards.forEach((c, i) => { if (i >= start && i < end) c.style.display = ""; });
+
+            if (noMsg) noMsg.style.display = cards.length === 0 ? "" : "none";
+            if (curPageEl) curPageEl.textContent = currentPage;
+            if (totalEl)   totalEl.textContent   = total;
+            if (prevBtn)   prevBtn.style.display  = currentPage <= 1 ? "none" : "";
+            if (nextBtn)   nextBtn.style.display  = currentPage >= total ? "none" : "";
+        }
+
+        render();
+
+        prevBtn?.addEventListener("click", e => { e.preventDefault(); currentPage--; render(); document.getElementById("products-section")?.scrollIntoView({ behavior:"smooth", block:"start" }); });
+        nextBtn?.addEventListener("click", e => { e.preventDefault(); currentPage++; render(); document.getElementById("products-section")?.scrollIntoView({ behavior:"smooth", block:"start" }); });
+
+        const bcCurrent = document.getElementById("breadcrumbCurrent");
+
+        /* Category filter buttons */
+        document.querySelectorAll("[data-filter-cat]").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.preventDefault();
+                activeFilter = btn.dataset.filterCat;
+                currentPage  = 1;
+                const name   = CATEGORY_NAMES[activeFilter] || "Products";
+                if (titleEl)   titleEl.textContent   = name;
+                if (clearBtn)  clearBtn.style.display = "";
+                if (bcCurrent) bcCurrent.textContent  = name;
+                render();
+                document.getElementById("products-section")?.scrollIntoView({ behavior:"smooth", block:"start" });
+            });
+        });
+
+        window.clearCategoryFilter = function () {
+            activeFilter = null;
+            currentPage  = 1;
+            if (titleEl)   titleEl.textContent   = "Our Products";
+            if (clearBtn)  clearBtn.style.display = "none";
+            if (bcCurrent) bcCurrent.textContent  = "Products";
+            render();
+        };
+    })();
 </script>
 
 </body>
 </html>
+
