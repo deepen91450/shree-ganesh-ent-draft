@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 540">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="gv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="540" fill="url(#bg3)"/>
+
+  <!-- Glows -->
+  <circle cx="1100" cy="200" r="360" fill="rgba(167,139,250,0.08)"/>
+  <circle cx="300"  cy="420" r="290" fill="rgba(99,102,241,0.07)"/>
+
+  <!-- Diagonal accent lines -->
+  <g stroke="rgba(167,139,250,0.05)" stroke-width="1.5">
+    <line x1="0" y1="160" x2="1440" y2="-60"/>
+    <line x1="0" y1="360" x2="1440" y2="140"/>
+    <line x1="0" y1="560" x2="1440" y2="340"/>
+  </g>
+
+  <!-- PTFE pipe cross-section (large circle, center-right) -->
+  <g transform="translate(760, 50)" opacity="0.26">
+    <!-- Outer CS body -->
+    <circle cx="220" cy="220" r="190" fill="rgba(99,102,241,0.1)"  stroke="rgba(167,139,250,0.75)" stroke-width="7"/>
+    <!-- Steel wall -->
+    <circle cx="220" cy="220" r="160" fill="rgba(99,102,241,0.14)" stroke="rgba(167,139,250,0.55)" stroke-width="5"/>
+    <!-- PTFE lining -->
+    <circle cx="220" cy="220" r="128" fill="rgba(196,181,253,0.18)" stroke="rgba(196,181,253,0.85)" stroke-width="6"/>
+    <!-- Inner bore -->
+    <circle cx="220" cy="220" r="95"  fill="rgba(167,139,250,0.12)" stroke="rgba(196,181,253,0.65)" stroke-width="3.5"/>
+    <!-- Center -->
+    <circle cx="220" cy="220" r="18"  fill="rgba(167,139,250,0.7)"/>
+    <!-- Cross hairs -->
+    <line x1="220" y1="30"  x2="220" y2="410" stroke="rgba(196,181,253,0.25)" stroke-width="1.5"/>
+    <line x1="30"  y1="220" x2="410" y2="220" stroke="rgba(196,181,253,0.25)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Valve illustration (right) -->
+  <g transform="translate(1160, 120)" opacity="0.24">
+    <!-- Body block -->
+    <rect x="50" y="90"  width="120" height="150" rx="14" fill="rgba(167,139,250,0.35)" stroke="rgba(196,181,253,0.8)" stroke-width="4"/>
+    <!-- Bonnet -->
+    <rect x="72" y="20"  width="76"  height="76"  rx="10" fill="rgba(167,139,250,0.3)"  stroke="rgba(196,181,253,0.8)" stroke-width="4"/>
+    <!-- Stem -->
+    <rect x="96" y="0"   width="24"  height="24"  rx="5"  fill="rgba(196,181,253,0.85)"/>
+    <!-- Handwheel -->
+    <circle cx="108" cy="-22" r="36" fill="none" stroke="rgba(196,181,253,0.9)" stroke-width="5.5"/>
+    <line x1="72"  y1="-22" x2="144" y2="-22" stroke="rgba(196,181,253,0.9)" stroke-width="3.5"/>
+    <line x1="108" y1="-58" x2="108" y2="14"  stroke="rgba(196,181,253,0.9)" stroke-width="3.5"/>
+    <!-- Flanges -->
+    <rect x="16"  y="140" width="38" height="42" rx="5" fill="rgba(167,139,250,0.5)" stroke="rgba(196,181,253,0.7)" stroke-width="3"/>
+    <rect x="166" y="140" width="38" height="42" rx="5" fill="rgba(167,139,250,0.5)" stroke="rgba(196,181,253,0.7)" stroke-width="3"/>
+    <!-- Pipeline connections -->
+    <rect x="-40" y="150" width="60" height="22" rx="5" fill="rgba(167,139,250,0.45)"/>
+    <rect x="200" y="150" width="60" height="22" rx="5" fill="rgba(167,139,250,0.45)"/>
+  </g>
+
+  <path d="M 0 502 Q 360 476 720 500 Q 1080 524 1440 494 L 1440 540 L 0 540 Z" fill="rgba(255,255,255,0.03)"/>
+</svg>

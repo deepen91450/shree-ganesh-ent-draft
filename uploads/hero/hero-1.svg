@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 540">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="540" fill="url(#bg1)"/>
+
+  <!-- Radial glows -->
+  <circle cx="1100" cy="140" r="320" fill="rgba(59,130,246,0.09)"/>
+  <circle cx="1300" cy="420" r="240" fill="rgba(245,158,11,0.06)"/>
+  <circle cx="80"   cy="480" r="200" fill="rgba(37,99,235,0.07)"/>
+
+  <!-- Engineering grid lines -->
+  <g stroke="rgba(255,255,255,0.035)" stroke-width="1">
+    <line x1="0" y1="90"  x2="1440" y2="90"/>
+    <line x1="0" y1="180" x2="1440" y2="180"/>
+    <line x1="0" y1="270" x2="1440" y2="270"/>
+    <line x1="0" y1="360" x2="1440" y2="360"/>
+    <line x1="0" y1="450" x2="1440" y2="450"/>
+    <line x1="240"  y1="0" x2="240"  y2="540"/>
+    <line x1="480"  y1="0" x2="480"  y2="540"/>
+    <line x1="720"  y1="0" x2="720"  y2="540"/>
+    <line x1="960"  y1="0" x2="960"  y2="540"/>
+    <line x1="1200" y1="0" x2="1200" y2="540"/>
+  </g>
+
+  <!-- Glass pipeline — large T-junction (right side) -->
+  <g transform="translate(760, 100)" opacity="0.28">
+    <!-- Horizontal pipe body -->
+    <rect x="0" y="178" width="520" height="54" rx="9" fill="rgba(99,179,237,0.55)" stroke="url(#pipe)" stroke-width="2.5"/>
+    <rect x="8" y="185" width="504" height="22" rx="5" fill="rgba(255,255,255,0.18)"/>
+    <!-- Vertical pipe body -->
+    <rect x="178" y="0" width="54" height="270" rx="9" fill="rgba(99,179,237,0.55)" stroke="url(#pipe)" stroke-width="2.5"/>
+    <rect x="185" y="8" width="22" height="254" rx="5" fill="rgba(255,255,255,0.18)"/>
+    <!-- Flanges -->
+    <rect x="-14" y="168" width="22" height="74" rx="5" fill="rgba(147,210,255,0.7)"/>
+    <rect x="512" y="168" width="22" height="74" rx="5" fill="rgba(147,210,255,0.7)"/>
+    <rect x="168" y="-14" width="74" height="22" rx="5" fill="rgba(147,210,255,0.7)"/>
+    <!-- Junction block -->
+    <rect x="162" y="162" width="86" height="86" rx="8" fill="rgba(59,130,246,0.45)" stroke="url(#pipe)" stroke-width="2"/>
+  </g>
+
+  <!-- Erlenmeyer flask (far right) -->
+  <g transform="translate(1130, 140)" opacity="0.22">
+    <path d="M 45 0 L 45 110 L 10 210 Q 5 250 65 250 Q 125 250 120 210 L 85 110 L 85 0 Z"
+          fill="rgba(96,165,250,0.4)" stroke="rgba(147,210,255,0.8)" stroke-width="3.5"/>
+    <rect x="32" y="-18" width="66" height="22" rx="5" fill="rgba(96,165,250,0.5)" stroke="rgba(147,210,255,0.8)" stroke-width="3"/>
+    <ellipse cx="65" cy="220" rx="44" ry="19" fill="rgba(147,210,255,0.5)"/>
+    <!-- Liquid level -->
+    <path d="M 12 195 Q 40 188 65 192 Q 90 196 118 190 L 120 210 Q 120 248 65 248 Q 10 248 10 210 Z"
+          fill="rgba(59,130,246,0.5)"/>
+  </g>
+
+  <!-- Wave overlay at bottom -->
+  <path d="M 0 505 Q 360 475 720 498 Q 1080 521 1440 488 L 1440 540 L 0 540 Z" fill="rgba(255,255,255,0.03)"/>
+</svg>

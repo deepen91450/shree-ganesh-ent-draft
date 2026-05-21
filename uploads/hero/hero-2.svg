@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 540">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="gseal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="540" fill="url(#bg2)"/>
+
+  <!-- Glows -->
+  <circle cx="1050" cy="270" r="380" fill="rgba(52,211,153,0.08)"/>
+  <circle cx="200"  cy="120" r="260" fill="rgba(16,185,129,0.06)"/>
+
+  <!-- Dot grid pattern -->
+  <g fill="rgba(255,255,255,0.045)">
+    <circle cx="80"  cy="80"  r="3"/><circle cx="160" cy="80"  r="3"/><circle cx="240" cy="80"  r="3"/>
+    <circle cx="320" cy="80"  r="3"/><circle cx="400" cy="80"  r="3"/>
+    <circle cx="80"  cy="160" r="3"/><circle cx="160" cy="160" r="3"/><circle cx="240" cy="160" r="3"/>
+    <circle cx="320" cy="160" r="3"/><circle cx="400" cy="160" r="3"/>
+    <circle cx="80"  cy="240" r="3"/><circle cx="160" cy="240" r="3"/><circle cx="240" cy="240" r="3"/>
+    <circle cx="320" cy="240" r="3"/><circle cx="400" cy="240" r="3"/>
+    <circle cx="80"  cy="320" r="3"/><circle cx="160" cy="320" r="3"/><circle cx="240" cy="320" r="3"/>
+    <circle cx="320" cy="320" r="3"/><circle cx="400" cy="320" r="3"/>
+  </g>
+
+  <!-- Mechanical seal cross-section (center-right) -->
+  <g transform="translate(780, 60)" opacity="0.28">
+    <!-- Shaft -->
+    <rect x="195" y="0"   width="32" height="410" rx="9" fill="rgba(110,231,183,0.7)" stroke="url(#gseal)" stroke-width="2"/>
+    <rect x="202" y="0"   width="12" height="410" rx="5" fill="rgba(255,255,255,0.22)"/>
+    <!-- Outer ring -->
+    <circle cx="211" cy="205" r="118" fill="rgba(52,211,153,0.07)" stroke="url(#gseal)" stroke-width="5"/>
+    <!-- Mid ring -->
+    <circle cx="211" cy="205" r="84"  fill="rgba(52,211,153,0.1)"  stroke="rgba(110,231,183,0.7)" stroke-width="3.5"/>
+    <!-- Inner face ring -->
+    <circle cx="211" cy="205" r="50"  fill="rgba(52,211,153,0.16)" stroke="rgba(110,231,183,0.9)" stroke-width="3"/>
+    <!-- Spring bumps at 6 positions -->
+    <ellipse cx="211" cy="83"  rx="10" ry="16" fill="rgba(52,211,153,0.85)"/>
+    <ellipse cx="211" cy="327" rx="10" ry="16" fill="rgba(52,211,153,0.85)"/>
+    <ellipse cx="109" cy="143" rx="16" ry="10" transform="rotate(-30 109 143)" fill="rgba(52,211,153,0.85)"/>
+    <ellipse cx="313" cy="143" rx="16" ry="10" transform="rotate(30 313 143)"  fill="rgba(52,211,153,0.85)"/>
+    <ellipse cx="109" cy="267" rx="16" ry="10" transform="rotate(30 109 267)"  fill="rgba(52,211,153,0.85)"/>
+    <ellipse cx="313" cy="267" rx="16" ry="10" transform="rotate(-30 313 267)" fill="rgba(52,211,153,0.85)"/>
+  </g>
+
+  <!-- Beaker (right) -->
+  <g transform="translate(1160, 130)" opacity="0.22">
+    <path d="M 15 0 L 15 140 Q 15 210 75 210 Q 135 210 135 140 L 135 0 Z"
+          fill="rgba(52,211,153,0.3)" stroke="rgba(110,231,183,0.85)" stroke-width="4"/>
+    <line x1="15" y1="0" x2="135" y2="0" stroke="rgba(110,231,183,0.85)" stroke-width="4"/>
+    <!-- Liquid -->
+    <path d="M 17 155 Q 75 142 133 155 L 135 140 L 135 210 Q 135 210 75 210 Q 15 210 15 140 Z"
+          fill="rgba(52,211,153,0.45)"/>
+    <!-- Graduations -->
+    <line x1="15" y1="80"  x2="42" y2="80"  stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+    <line x1="15" y1="110" x2="42" y2="110" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+    <line x1="15" y1="140" x2="42" y2="140" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+  </g>
+
+  <path d="M 0 508 Q 360 480 720 504 Q 1080 528 1440 496 L 1440 540 L 0 540 Z" fill="rgba(255,255,255,0.03)"/>
+</svg>
