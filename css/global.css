@@ -265,3 +265,46 @@ img[src=""], img:not([src]) {
 .hero-slide img {
     transform: translateY(var(--parallax-y)) scale(1.08);
 }
+
+/* ===== GLOW CURSOR ===== */
+#cursor-glow {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999999;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.38) 0%, rgba(37,99,235,0.10) 50%, transparent 70%);
+    filter: blur(6px);
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+#cursor-glow.cursor-hover {
+    width: 72px;
+    height: 72px;
+    background: radial-gradient(circle, rgba(37,99,235,0.55) 0%, rgba(37,99,235,0.18) 50%, transparent 70%);
+}
+@media (pointer: coarse) {
+    #cursor-glow { display: none !important; }
+}
+
+/* ===== HOVER LIFT — CARDS ===== */
+.product-card:hover,
+.category-card:hover,
+.why-card:hover,
+.mvv-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 28px 52px rgba(0,0,0,0.14), 0 8px 20px rgba(37,99,235,0.13);
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), box-shadow 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===== PAGE LOAD INTRO ===== */
+@keyframes heroSlideUp {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.hero-intro-animate {
+    opacity: 0;
+    animation: heroSlideUp 0.72s cubic-bezier(0.4,0,0.2,1) forwards;
+}

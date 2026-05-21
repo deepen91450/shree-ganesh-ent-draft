@@ -29,20 +29,10 @@
         <!-- Logo -->
         <div class="header-logo">
             <a href="index.html">
-                <img src="uploads/logo/logo.svg"
-                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
+                <img src="images/icons/Main_Logo.png"
                      alt="Shree Ganesh Enterprises Logo">
             </a>
             <span>Shree Ganesh Enterprises</span>
-        </div>
-
-        <!-- Desktop Search -->
-        <div class="header-search desktop-only">
-            <form action="/search" method="get" class="search-box">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" name="q" placeholder="Search products..." required>
-                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
-            </form>
         </div>
 
         <!-- Desktop Icons -->
@@ -77,17 +67,39 @@
 
     </div>
 
-    <!-- NAVBAR INCLUDED HERE -->
+    <!-- NAVBAR -->
     <nav class="header-nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-has-dropdown">Products
+                    <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html">All Products</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="products.html">Industrial Glasswares</a>
+                    <a href="products.html">Laboratory Glassware</a>
+                    <a href="products.html">Mechanical Seals</a>
+                    <a href="products.html">PTFE &amp; Lined Products</a>
+                    <a href="products.html">Valves &amp; Pipeline</a>
+                </div>
+            </div>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-search">
+            <form action="products.html" method="get" class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            </form>
+        </div>
     </nav>
 
     <!-- MOBILE SEARCH -->
     <div class="mobile-search mobile-only">
-        <form action="/search" method="get" class="search-box">
+        <form action="products.html" method="get" class="search-box">
             <input type="text" name="q" placeholder="Search products..." required>
             <button type="submit">Search</button>
         </form>

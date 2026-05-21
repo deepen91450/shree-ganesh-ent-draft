@@ -31,20 +31,10 @@
         <!-- Logo -->
         <div class="header-logo">
             <a href="index.html">
-                <img src="uploads/logo/logo.svg"
-                     onerror="this.onerror=null;this.src='uploads/logo/1766165916083_logo.png'"
+                <img src="images/icons/Main_Logo.png"
                      alt="Shree Ganesh Enterprises Logo">
             </a>
             <span>Shree Ganesh Enterprises</span>
-        </div>
-
-        <!-- Desktop Search -->
-        <div class="header-search desktop-only">
-            <form action="/search" method="get" class="search-box">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" name="q" placeholder="Search products..." required>
-                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
-            </form>
         </div>
 
         <!-- Desktop Icons -->
@@ -79,17 +69,39 @@
 
     </div>
 
-    <!-- NAVBAR INCLUDED HERE -->
+    <!-- NAVBAR -->
     <nav class="header-nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-has-dropdown">Products
+                    <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html">All Products</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="products.html">Industrial Glasswares</a>
+                    <a href="products.html">Laboratory Glassware</a>
+                    <a href="products.html">Mechanical Seals</a>
+                    <a href="products.html">PTFE &amp; Lined Products</a>
+                    <a href="products.html">Valves &amp; Pipeline</a>
+                </div>
+            </div>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-search">
+            <form action="products.html" method="get" class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit"><span class="btn-search-text">Search</span><svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            </form>
+        </div>
     </nav>
 
     <!-- MOBILE SEARCH -->
     <div class="mobile-search mobile-only">
-        <form action="/search" method="get" class="search-box">
+        <form action="products.html" method="get" class="search-box">
             <input type="text" name="q" placeholder="Search products..." required>
             <button type="submit">Search</button>
         </form>
@@ -1115,7 +1127,7 @@
 
     /* Assign data-category to each card */
     document.querySelectorAll(".product-card[data-url]").forEach(card => {
-        const m = card.dataset.url.match(/\/product\/(\d+)/);
+        const m = card.dataset.url.match(/[?&]id=(\d+)/);
         if (m) card.dataset.category = CATEGORY_MAP[+m[1]] || "0";
     });
 
@@ -1124,6 +1136,7 @@
         const ITEMS_PER_PAGE = 12;
         let currentPage = 1;
         let activeFilter = null;
+        let currentSearch = (new URLSearchParams(window.location.search)).get("q") || "";
 
         const curPageEl = document.getElementById("curPage");
         const totalEl   = document.getElementById("totalPages");
@@ -1137,8 +1150,12 @@
             return Array.from(document.querySelectorAll(".product-grid .product-card"));
         }
         function filtered() {
-            if (!activeFilter) return allCards();
-            return allCards().filter(c => c.dataset.category == activeFilter);
+            let cards = activeFilter ? allCards().filter(c => c.dataset.category == activeFilter) : allCards();
+            if (currentSearch) {
+                const q = currentSearch.toLowerCase();
+                cards = cards.filter(c => (c.querySelector("h3")?.textContent || "").toLowerCase().includes(q));
+            }
+            return cards;
         }
 
         function render() {
@@ -1158,7 +1175,17 @@
             if (nextBtn)   nextBtn.style.display  = currentPage >= total ? "none" : "";
         }
 
+        if (currentSearch) {
+            if (titleEl)   titleEl.textContent   = "Results for: \"" + currentSearch + "\"";
+            if (bcCurrent) bcCurrent.textContent  = "Search";
+            if (clearBtn)  clearBtn.style.display = "";
+        }
+
         render();
+
+        if (currentSearch) {
+            document.getElementById("products-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
 
         prevBtn?.addEventListener("click", e => { e.preventDefault(); currentPage--; render(); document.getElementById("products-section")?.scrollIntoView({ behavior:"smooth", block:"start" }); });
         nextBtn?.addEventListener("click", e => { e.preventDefault(); currentPage++; render(); document.getElementById("products-section")?.scrollIntoView({ behavior:"smooth", block:"start" }); });
@@ -1181,12 +1208,14 @@
         });
 
         window.clearCategoryFilter = function () {
-            activeFilter = null;
-            currentPage  = 1;
+            activeFilter  = null;
+            currentSearch = "";
+            currentPage   = 1;
             if (titleEl)   titleEl.textContent   = "Our Products";
             if (clearBtn)  clearBtn.style.display = "none";
             if (bcCurrent) bcCurrent.textContent  = "Products";
             render();
+            history.replaceState(null, "", "products.html");
         };
     })();
 </script>

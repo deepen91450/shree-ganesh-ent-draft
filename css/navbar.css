@@ -7,10 +7,107 @@
     background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
     border-bottom: 1px solid var(--gray-200);
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
+}
+
+.nav-links {
+    display: flex;
     align-items: center;
     gap: 6px;
-    padding: 0 20px;
+}
+
+.nav-search {
+    flex: 0 1 220px;
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.nav-search .search-box {
+    width: 100%;
+    padding: 4px 4px 4px 12px;
+    border-radius: 50px;
+}
+
+.nav-search .search-box input {
+    font-size: 13px;
+}
+
+.nav-search .search-box button {
+    padding: 5px 12px;
+    font-size: 12.5px;
+}
+
+/* DROPDOWN */
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-has-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-chevron {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+}
+
+.nav-item:hover .nav-chevron {
+    transform: rotate(180deg);
+}
+
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.06);
+    min-width: 210px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 9998;
+    padding: 6px 0;
+}
+
+.nav-item:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-dropdown a {
+    display: block;
+    padding: 9px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--gray-700);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s, padding-left 0.15s;
+    white-space: nowrap;
+}
+
+.nav-dropdown a:hover {
+    background: var(--gray-50);
+    color: var(--primary);
+    padding-left: 24px;
+}
+
+.nav-dropdown .dropdown-divider {
+    height: 1px;
+    background: var(--gray-100);
+    margin: 5px 0;
 }
 
 /* LINKS */
@@ -85,4 +182,5 @@
     .header-nav {
         display: none !important;
     }
+    .nav-search { display: none; }
 }

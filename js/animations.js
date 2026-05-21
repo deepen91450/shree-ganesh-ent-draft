@@ -99,7 +99,11 @@
 
     /* ── BUTTON RIPPLE ── */
     document.addEventListener("click", (e) => {
-        const btn = e.target.closest(".btn, .btn-primary, .btn-secondary, .about-btn, .add-to-cart-btn, .enquire-btn");
+        const btn = e.target.closest(
+            ".btn, .btn-primary, .btn-secondary, .about-btn, .add-to-cart-btn, .enquire-btn," +
+            ".auth-submit, .cart-checkout-btn, .enquiry-form button[type='submit']," +
+            ".search-box button, .logout-btn, .btn-signup, .btn-login, .whatsapp-btn, .category-btn"
+        );
         if (!btn) return;
 
         const ripple = document.createElement("span");
@@ -305,6 +309,63 @@
         attachCounters();
         initHeroParticles();
         initFooterParticles();
+        initPageLoadIntro();
     });
+
+    /* ── GLOW CURSOR ── */
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+        const glow = document.createElement("div");
+        glow.id = "cursor-glow";
+        document.body.appendChild(glow);
+
+        let cx = -200, cy = -200, tx = -200, ty = -200;
+        let raf;
+
+        document.addEventListener("mousemove", (e) => {
+            tx = e.clientX;
+            ty = e.clientY;
+            if (glow.style.opacity === "0" || !glow.style.opacity) {
+                glow.style.opacity = "1";
+                cx = tx; cy = ty;
+            }
+        }, { passive: true });
+
+        const hoverTargets = "a, button, input, textarea, select, [data-url], .category-card, .product-card";
+        document.addEventListener("mouseover", (e) => {
+            if (e.target.closest(hoverTargets)) glow.classList.add("cursor-hover");
+        }, { passive: true });
+        document.addEventListener("mouseout", (e) => {
+            if (e.target.closest(hoverTargets)) glow.classList.remove("cursor-hover");
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", () => { glow.style.opacity = "0"; }, { passive: true });
+
+        function animateCursor() {
+            cx += (tx - cx) * 0.14;
+            cy += (ty - cy) * 0.14;
+            glow.style.left = cx + "px";
+            glow.style.top  = cy + "px";
+            raf = requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+    }
+
+    /* ── PAGE LOAD INTRO ── */
+    function initPageLoadIntro() {
+        const heroContent = document.querySelector(".hero-content");
+        if (heroContent) {
+            heroContent.querySelectorAll("h1, p, a, button").forEach((el, i) => {
+                el.classList.add("hero-intro-animate");
+                el.style.animationDelay = (0.15 + i * 0.14) + "s";
+            });
+        }
+        const aboutHero = document.querySelector(".about-hero-content, .contact-header");
+        if (aboutHero) {
+            aboutHero.querySelectorAll("h1, h2, p").forEach((el, i) => {
+                el.classList.add("hero-intro-animate");
+                el.style.animationDelay = (0.12 + i * 0.12) + "s";
+            });
+        }
+    }
 
 })();
